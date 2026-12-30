@@ -169,9 +169,7 @@
 	<ol class="steps" aria-label="Application steps">
 		{#each STEP_ORDER as s, i (s.id)}
 			<li
-				class="steps-item"
-				class:is-current={i === stepIndex}
-				class:is-done={i < stepIndex}
+				class={['steps-item', { 'is-current': i === stepIndex, 'is-done': i < stepIndex }]}
 				aria-current={i === stepIndex ? 'step' : undefined}
 			>
 				<span class="steps-num gok-tabular-nums">{i + 1}</span>

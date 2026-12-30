@@ -69,7 +69,7 @@
 			onkeydown={(e) => onKeydown(e, i)}
 			onfocus={() => (focused = i)}
 		>
-			<span class="art" class:dim={isCancelled(card)}>
+			<span class={['art', { dim: isCancelled(card) }]}>
 				<CardArt {card} size="strip" />
 			</span>
 			{#if isCancelled(card)}

@@ -258,7 +258,7 @@
 					</thead>
 					<tbody>
 						{#each list as s (s.id)}
-							<tr class:is-open={opened?.id === s.id}>
+							<tr class={{ 'is-open': opened?.id === s.id }}>
 								<td class="period-cell">
 									<span class="period-text gok-tabular-nums">
 										{formatDate(s.periodStart)}–{formatDate(s.periodEnd)}

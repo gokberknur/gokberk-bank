@@ -262,8 +262,7 @@
 					>
 						{#each eurPayees as payee (payee.id)}
 							<gok-radio
-								class="payee"
-								class:is-selected={payee.id === payments.draft.payeeId}
+								class={['payee', { 'is-selected': payee.id === payments.draft.payeeId }]}
 								value={payee.id}
 							>
 								<span class="payee-label">

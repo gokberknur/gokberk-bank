@@ -141,13 +141,12 @@
 			<div class="cat-scroll">
 				<div class="cat-tabs" role="tablist" aria-label="{activeDimensionLabel} categories">
 					{#each categories as cat, i (cat.key)}
-						{@const selected = cat.key === activeCategory?.key}
+						{const selected = $derived(cat.key === activeCategory?.key)}
 						<button
 							type="button"
 							role="tab"
 							id="browse-tab-{cat.key}"
-							class="cat-tab"
-							class:is-selected={selected}
+							class={['cat-tab', { 'is-selected': selected }]}
 							aria-selected={selected}
 							aria-controls="browse-panel"
 							tabindex={selected ? 0 : -1}

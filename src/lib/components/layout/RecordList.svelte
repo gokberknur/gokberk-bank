@@ -160,8 +160,7 @@
 				{#if onselect}
 					<button
 						type="button"
-						class="rec"
-						class:is-selected={getRowId(row) === selectedId}
+						class={['rec', { 'is-selected': getRowId(row) === selectedId }]}
 						aria-label={recordLabel(row)}
 						onclick={() => onselect?.(row)}
 					>
@@ -188,7 +187,7 @@
 {:else}
 	<gok-table
 		selection-mode={onselect ? selectionMode : 'none'}
-		class:is-interactive={!!onselect}
+		class={{ 'is-interactive': !!onselect }}
 		paginated={paginated}
 		page-size={pageSize}
 		accessible-label={accessibleLabel}

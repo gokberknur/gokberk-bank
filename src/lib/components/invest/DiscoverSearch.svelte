@@ -159,8 +159,7 @@
 						<!-- svelte-ignore a11y_click_events_have_key_events -->
 						<li
 							id="discover-opt-{inst.symbol}"
-							class="option"
-							class:is-active={i === activeIndex}
+							class={['option', { 'is-active': i === activeIndex }]}
 							role="option"
 							aria-selected={i === activeIndex}
 							onmousedown={(e) => e.preventDefault()}

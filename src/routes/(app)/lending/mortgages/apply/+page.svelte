@@ -236,9 +236,7 @@
 	<ol class="steps" aria-label="Application steps">
 		{#each STEP_ORDER as s, i (s.id)}
 			<li
-				class="steps-item"
-				class:is-current={i === stepIndex}
-				class:is-done={i < stepIndex}
+				class={['steps-item', { 'is-current': i === stepIndex, 'is-done': i < stepIndex }]}
 				aria-current={i === stepIndex ? 'step' : undefined}
 			>
 				<span class="steps-num gok-tabular-nums">{i + 1}</span>
@@ -382,8 +380,8 @@
 
 			<ul class="docs" aria-label="Required documents">
 				{#each app.requiredDocs as doc (doc.id)}
-					{@const isUploaded = app.draft.uploaded[doc.id]}
-					<li class="doc" class:is-uploaded={isUploaded}>
+					{const isUploaded = $derived(app.draft.uploaded[doc.id])}
+					<li class={['doc', { 'is-uploaded': isUploaded }]}>
 						<div class="doc-info">
 							<span class="doc-mark" aria-hidden="true">
 								{#if isUploaded}
@@ -586,7 +584,7 @@
 			<fieldset class="products">
 				<legend class="products-legend gok-eyebrow">Choose my product</legend>
 				{#each app.products as product (product.id)}
-					<label class="product" class:is-selected={selectedId === product.id}>
+					<label class={['product', { 'is-selected': selectedId === product.id }]}>
 						<input
 							class="sr-only"
 							type="radio"

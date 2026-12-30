@@ -117,8 +117,7 @@
 			{#each lists as list (list.id)}
 				<button
 					type="button"
-					class="tab"
-					class:is-active={list.id === activeId}
+					class={['tab', { 'is-active': list.id === activeId }]}
 					aria-pressed={list.id === activeId}
 					onclick={() => selectList(list.id)}
 				>

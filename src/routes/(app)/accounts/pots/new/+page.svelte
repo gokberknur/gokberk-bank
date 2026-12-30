@@ -137,8 +137,7 @@
 				{#each EMOJIS as glyph (glyph)}
 					<button
 						type="button"
-						class="emblem-btn"
-						class:is-selected={glyph === emoji}
+						class={['emblem-btn', { 'is-selected': glyph === emoji }]}
 						role="radio"
 						aria-checked={glyph === emoji}
 						aria-label={`Emblem ${glyph}`}

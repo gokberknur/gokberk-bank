@@ -132,9 +132,9 @@
 		</gok-empty-state>
 	</div>
 {:else}
-	{@const allOff = cards.allChannelsOff(card)}
-	{@const ceiling = card.controls.ceilingMinor}
-	{@const status = cards.displayStatus(card)}
+	{const allOff = $derived(cards.allChannelsOff(card))}
+	{const ceiling = $derived(card.controls.ceilingMinor)}
+	{const status = $derived(cards.displayStatus(card))}
 	<div class="page-grid">
 		<header class="head">
 			<BackLink href={`/cards/${card.id}`} label={`${cardTypeLabel} card`} />

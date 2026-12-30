@@ -46,11 +46,10 @@
 
 	<div class="chips" role="group" aria-label="Quick amounts">
 		{#each QUICK_PICKS as amount (amount)}
-			{@const isActive = onboarding.data.topUpMinor === amount * 100}
+			{const isActive = $derived(onboarding.data.topUpMinor === amount * 100)}
 			<button
 				type="button"
-				class="chip"
-				class:is-active={isActive}
+				class={['chip', { 'is-active': isActive }]}
 				aria-pressed={isActive}
 				onclick={() => pick(amount)}
 			>

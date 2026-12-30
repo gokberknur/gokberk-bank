@@ -111,7 +111,7 @@
 		{:else}
 			<ul class="balances">
 				{#each balances as p (p.symbol)}
-					{@const sign = signOf(p.dayChangeBps)}
+					{const sign = $derived(signOf(p.dayChangeBps))}
 					<li>
 						<a class="bal" href="/crypto/{p.symbol}">
 							<span class="bal-id">

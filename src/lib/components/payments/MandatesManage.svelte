@@ -436,8 +436,7 @@
 					>
 						{#each disputable as collection (collection.id)}
 							<gok-radio
-								class="choice"
-								class:is-selected={collection.id === disputeCollectionId}
+								class={['choice', { 'is-selected': collection.id === disputeCollectionId }]}
 								value={collection.id}
 							>
 								<span class="choice-label">
@@ -459,8 +458,7 @@
 					>
 						{#each mandates.reasons() as reason (reason.id)}
 							<gok-radio
-								class="choice"
-								class:is-selected={reason.id === disputeReason}
+								class={['choice', { 'is-selected': reason.id === disputeReason }]}
 								value={reason.id}
 							>
 								<span class="choice-reason">{reason.label}</span>

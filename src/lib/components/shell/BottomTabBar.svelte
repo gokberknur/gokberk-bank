@@ -19,13 +19,12 @@
 
 <nav aria-label="Primary" class="tabbar">
 	{#each BOTTOM_TABS as tab, i (tab.value)}
-		{@const isActive = active === tab.value}
-		{@const isCenter = i === 2}
+		{const isActive = $derived(active === tab.value)}
+		{const isCenter = $derived(i === 2)}
 		{#if tab.value === 'more'}
 			<button
 				type="button"
-				class="tab more"
-				class:active={moreActive}
+				class={['tab more', { active: moreActive }]}
 				aria-haspopup="dialog"
 				aria-expanded={moreOpen}
 				onclick={() => (moreOpen = true)}
@@ -36,16 +35,14 @@
 		{:else if tab.ready}
 			<a
 				href={tab.href}
-				class="tab"
-				class:active={isActive}
-				class:center={isCenter}
+				class={['tab', { active: isActive, center: isCenter }]}
 				aria-current={isActive ? 'page' : undefined}
 			>
 				<span class="glyph"><NavIcon name={tab.icon} /></span>
 				<span class="label">{tab.label}</span>
 			</a>
 		{:else}
-			<span class="tab disabled" class:center={isCenter} aria-disabled="true">
+			<span class={['tab disabled', { center: isCenter }]} aria-disabled="true">
 				<span class="glyph"><NavIcon name={tab.icon} /></span>
 				<span class="label">{tab.label}</span>
 			</span>
@@ -68,12 +65,11 @@
 			<p class="sheet-group gok-eyebrow">{section.label}</p>
 			<ul class="sheet-list">
 				{#each section.items as item (item.value)}
-					{@const isActive = active === item.value}
+					{const isActive = $derived(active === item.value)}
 					<li>
 						<a
 							href={item.href}
-							class="sheet-link"
-							class:active={isActive}
+							class={['sheet-link', { active: isActive }]}
 							aria-current={isActive ? 'page' : undefined}
 							onclick={() => (moreOpen = false)}
 						>

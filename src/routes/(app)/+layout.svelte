@@ -67,7 +67,7 @@
 
 <a href="#main" class="skip">Skip to content</a>
 
-<div class="shell gok-app-shell" class:is-tablet={tablet.current}>
+<div class={['shell gok-app-shell', { 'is-tablet': tablet.current }]}>
 	<div class="topbar gok-app-shell__topbar">
 		<AppNavbar />
 	</div>
