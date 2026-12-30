@@ -452,6 +452,11 @@
 		border-color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.policy::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.policy-label {
 		display: flex;
 		flex-wrap: wrap;

@@ -464,6 +464,11 @@
 		border-color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.payee::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.payee-label {
 		display: flex;
 		flex-wrap: wrap;

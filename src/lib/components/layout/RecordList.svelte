@@ -19,6 +19,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: T) => string;
 	};
 

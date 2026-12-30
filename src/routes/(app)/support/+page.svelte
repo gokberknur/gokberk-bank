@@ -302,6 +302,11 @@
 		row-gap: var(--gok-space-900);
 	}
 
+	/* Leaves room for the action beside the text; a full-width caption wraps it to the next line. */
+	gok-page-header::part(caption) {
+		max-inline-size: var(--measure-panel);
+	}
+
 	/* --- Section scaffolding --- */
 	.help,
 	.tickets,

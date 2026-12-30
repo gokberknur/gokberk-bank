@@ -36,6 +36,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: Transaction) => string;
 	};
 
@@ -62,7 +63,8 @@
 	// changes while the component stays mounted (e.g. navigating between wallets).
 	const columns = $derived<Column[]>([
 		{ key: 'date', label: 'Date', sortable: true, width: '6.5rem', format: (v) => formatDayMonth(v as string) },
-		{ key: 'merchant', label: 'Description', primary: true, sortable: true },
+		// minWidth fits the longest description: the table scrolls before it cuts one.
+		{ key: 'merchant', label: 'Description', primary: true, sortable: true, minWidth: '12rem' },
 		{ key: 'category', label: 'Category', width: '8rem', format: (v) => capitalize(v as string) },
 		{ key: 'type', label: 'Type', width: '6rem', format: (v) => typeLabel(v as TxnType) },
 		{ key: 'status', label: 'Status', width: '7rem', format: (v) => (v === 'pending' ? 'Pending' : 'Settled') },

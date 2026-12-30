@@ -26,3 +26,18 @@ test('the funds table shows its sort and reorders on a header click', async ({ p
 	await expect(header('1Y return')).toHaveAttribute('aria-sort', 'ascending');
 	await expect(firstFund).toContainText('IBGL');
 });
+
+// Several funds share the same first words, so a cut name hides which fund a row is.
+test('no fund name is cut, on desktop or on a phone', async ({ page }) => {
+	for (const width of [1280, 390]) {
+		await page.setViewportSize({ width, height: 800 });
+		await gotoApp(page, '/invest/funds');
+
+		const names = page.getByRole('gridcell').filter({ hasText: ' · ' });
+		await expect(names).toHaveCount(12);
+		const cut = await names.evaluateAll((cells) =>
+			cells.filter((c) => c.scrollWidth > c.clientWidth).map((c) => c.textContent?.trim())
+		);
+		expect(cut, `cut names at ${width}px`).toEqual([]);
+	}
+});

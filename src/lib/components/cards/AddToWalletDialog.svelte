@@ -265,6 +265,11 @@
 		color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.wallet::part(control) {
+		font: var(--gok-type-body-regular);
+	}
+
 	/* The wallet option's stacked label: name (+ Added tag) over a quiet note. */
 	.wallet-label {
 		display: flex;

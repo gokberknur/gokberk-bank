@@ -468,6 +468,11 @@
 
 	/* --- Method radios: the DS `card` boolean owns the tile border + selected state
 	     (styled from `checked`); we only lay out the inner content. --- */
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.method::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.method-label {
 		display: flex;
 		flex-direction: column;

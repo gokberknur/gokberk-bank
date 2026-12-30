@@ -339,6 +339,11 @@
 	}
 
 	/* --- Amount options --- */
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.option::part(control) {
+		font: var(--gok-type-body-regular);
+	}
+
 	.option-label {
 		display: flex;
 		align-items: baseline;

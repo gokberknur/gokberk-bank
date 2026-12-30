@@ -34,13 +34,15 @@
 		primary?: boolean;
 		numeric?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: BankDocument) => string;
 	};
 
 	// Strings only (dogfooding #11) — every cell is formatted text. Signed state is a
 	// "✓ Signed" / "—" string (rule + icon + text), not a colour or a rich node.
 	const columns: Column[] = [
-		{ key: 'title', label: 'Document', primary: true },
+		// minWidth fits the longest document name: the table scrolls before it cuts one.
+		{ key: 'title', label: 'Document', primary: true, minWidth: '18rem' },
 		{
 			key: 'category',
 			label: 'Type',

@@ -539,6 +539,12 @@
 		border-color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.charge::part(control),
+	.reason::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.charge-label {
 		display: flex;
 		flex-wrap: wrap;

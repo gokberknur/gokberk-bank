@@ -71,6 +71,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: Fund) => string;
 	};
 
@@ -83,6 +84,8 @@
 			label: 'Name',
 			primary: true,
 			sortable: true,
+			// Fits the longest fund name: the table scrolls before it cuts one.
+			minWidth: '21rem',
 			format: (_v, row) => `${row.name} · ${row.ticker}`
 		},
 		{ key: 'assetClass', label: 'Asset class', width: '8rem', format: (v) => v as string },

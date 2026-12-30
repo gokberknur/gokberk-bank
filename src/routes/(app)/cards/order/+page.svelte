@@ -482,6 +482,11 @@
 		box-shadow: inset 0 0 0 var(--gok-border-width-hairline) var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.choice::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.choice-label {
 		display: flex;
 		flex-direction: column;

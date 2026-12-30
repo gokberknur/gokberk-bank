@@ -30,6 +30,7 @@
 		sortable?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown) => string;
 	};
 
@@ -48,7 +49,8 @@
 			width: '11rem',
 			format: (v) => EVENT_TYPE_LABELS[v as SecurityEventType]
 		},
-		{ key: 'detail', label: 'Detail', primary: true },
+		// minWidth fits the longest event text: the table scrolls before it cuts one.
+		{ key: 'detail', label: 'Detail', primary: true, minWidth: '16rem' },
 		{ key: 'device', label: 'Device', width: '10rem' },
 		{ key: 'location', label: 'Location', width: '8rem' },
 		{ key: 'result', label: 'Result', width: '8rem', format: (v) => RESULT_LABEL[v as SecurityResult] }
