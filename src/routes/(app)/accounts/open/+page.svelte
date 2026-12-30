@@ -2,7 +2,7 @@
 	// A03 · Open a new currency wallet — a calm, deep-linkable `gok-dialog` hosted on
 	// its own route (`/accounts/open`). Opening a wallet moves no money (it issues a
 	// fresh account at zero), so this is low-stakes and reversible: a *plain* dialog,
-	// no danger tone, no step-up. Two faces on one surface — pick a currency, then a
+	// no negative tone, no step-up. Two faces on one surface — pick a currency, then a
 	// quiet success panel with the new IBAN/BIC once the account is issued.
 	//
 	// First-person singular throughout: I'm opening MY wallet, I see MY new IBAN. The

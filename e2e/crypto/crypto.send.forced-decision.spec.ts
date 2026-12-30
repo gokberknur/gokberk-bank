@@ -2,7 +2,7 @@ import { test, expect, gotoApp } from '../support/fixtures';
 
 /**
  * Crypto send — the forced-decision contract.
- * The network confirm is a `gok-dialog tone="danger" no-dismiss`: it must appear
+ * The network confirm is a `gok-dialog tone="negative" no-dismiss`: it must appear
  * before any send, must state the irreversibility, and "Back" must cancel with no
  * side effect (the send must NOT have moved).
  *

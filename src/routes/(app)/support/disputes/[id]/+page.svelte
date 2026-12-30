@@ -6,7 +6,7 @@
 	// the charge was refunded; calm-factual when declined — never blame), what I raised
 	// (my statement + the evidence + whether I tried the merchant), and the dispute's
 	// documents (deferred to the vault). While the dispute is open I can withdraw it — a
-	// forced-decision danger dialog that names the reference, since it can't be reopened.
+	// forced-decision negative dialog that names the reference, since it can't be reopened.
 	// On confirm the page re-flows live through the reactive bridge: the status becomes
 	// Withdrawn and the action retires.
 	//

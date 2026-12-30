@@ -5,7 +5,7 @@
 	// a status badge) and stacked record-cards on mobile (each column's string `format`),
 	// so nothing clips at 390px. A leading upcoming-collections ledger, and a row drawer
 	// carrying the identity, the collection history, and the two acts that matter. Both
-	// acts are destructive and so forced decisions behind a danger dialog:
+	// acts are destructive and so forced decisions behind a negative dialog:
 	// Cancel a mandate stops every future pull; Dispute a collection flags one pull as
 	// under review. No-blame throughout — a creditor isn't accused, I simply act. Status
 	// travels by the badge/chip's rule + a glyph + the word, never colour alone. rows is
@@ -204,7 +204,7 @@
 	}
 
 	// ── Cancel a mandate · destructive (stops every future pull), so a forced decision
-	// behind a danger dialog. On confirm the mandate flips to cancelled, the next pull
+	// behind a negative dialog. On confirm the mandate flips to cancelled, the next pull
 	// drops, the row leaves the active table, and the drawer closes. ──
 	let cancelOpen = $state(false);
 
@@ -224,7 +224,7 @@
 
 	// ── Dispute a collection · pick the pull, pick a reason, then confirm. SEPA pulls
 	// are refundable within 8 weeks; the confirm states plainly whether this one still
-	// qualifies. Destructive, so the confirm is the same forced-decision danger dialog. ──
+	// qualifies. Destructive, so the confirm is the same forced-decision negative dialog. ──
 	let disputeCollectionId = $state('');
 	let disputeReason = $state('');
 	let disputeOpen = $state(false);
@@ -522,7 +522,7 @@
 		</div>
 	</gok-dialog>
 
-	<!-- Dispute confirm · destructive, same forced-decision danger dialog; states the window.
+	<!-- Dispute confirm · destructive, same forced-decision negative dialog; states the window.
 	     Nested inside the drawer so it shares the drawer's top layer and stays clickable. -->
 	<gok-dialog
 		tone="negative"

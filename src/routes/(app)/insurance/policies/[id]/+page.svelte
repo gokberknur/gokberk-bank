@@ -5,7 +5,7 @@
 	// heading tell them apart), then a ledger of the policy's terms, my documents
 	// (deferred to the D-series vault, so each is a disabled "Soon"), the payment
 	// schedule, and the two commitments. Renew is reversible (a tap + toast); cancel
-	// is irreversible, so it ends on a forced-decision danger dialog with no dismiss.
+	// is irreversible, so it ends on a forced-decision negative dialog with no dismiss.
 	// On confirm the status tag flips to Cancelled and the actions retire — no blame.
 	import { page } from '$app/state';
 	import { insurance } from '$lib/state/insurance.svelte';

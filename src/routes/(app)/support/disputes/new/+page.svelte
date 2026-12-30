@@ -12,7 +12,7 @@
 	// state's validate already blocks Continue — the alert is the honest explanation). The
 	// merchant-first question is the softer, in-flow gate: asked once, never blaming, with
 	// a calm nudge when the merchant hasn't been tried. The terminal submit is a forced-
-	// decision confirm dialog — a formal claim, but no money moves, so no danger tone —
+	// decision confirm dialog — a formal claim, but no money moves, so no negative tone —
 	// then I'm taken to the tracker.
 	//
 	// Interop is strictly `setProps` / `on` — never `bind:` on a gok-* host; fields write
@@ -455,7 +455,7 @@
 	</Wizard>
 </div>
 
-<!-- Submit · a forced-decision confirm (a formal claim, but no money moves, so no danger tone). -->
+<!-- Submit · a forced-decision confirm (a formal claim, but no money moves, so no negative tone). -->
 <gok-dialog
 	size="s"
 	heading="Raise my dispute"

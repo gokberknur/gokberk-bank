@@ -2,7 +2,7 @@
 	// V11 · Price-alerts drawer. The bell's sibling overlay (driven by ?alerts in the shell): a
 	// create form up top, then the managed set below. Rows carry status by a rule+icon+word badge
 	// (never colour alone); mute/arm is a switch and delete is a button — both optimistic with
-	// toast-undo from the store (low-stakes + reversible, so no danger dialog). The host drawer owns
+	// toast-undo from the store (low-stakes + reversible, so no negative dialog). The host drawer owns
 	// focus, the scrim and Escape (open fed as a property; closed on gok-close / gok-cancel).
 	import { setProps, on } from '$lib/wc.svelte';
 	import { sheetPlacement } from '$lib/breakpoints';

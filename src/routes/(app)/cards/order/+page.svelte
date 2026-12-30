@@ -11,7 +11,7 @@
 	// The whole tone is first-person singular: I'm ordering MY card, every consequence
 	// (the fee, and — when replacing — that my current card stops working) is stated
 	// in plain words before I commit. The terminal is consequence-gated: a fresh order
-	// is a forced-decision danger dialog; a replacement cancels a working card, so it's
+	// is a forced-decision negative dialog; a replacement cancels a working card, so it's
 	// gated by the F12 step-up (re-auth), not just a confirm. Status is carried by rule
 	// + text, never colour alone (the selected design firms its hairline to ink — the
 	// earned green stays on the radio dot, one accent per context).
@@ -389,7 +389,7 @@
 		</Wizard>
 	</div>
 
-	<!-- Fresh order · a forced-decision danger confirm (committing to issue the card). -->
+	<!-- Fresh order · a forced-decision negative confirm (committing to issue the card). -->
 	<gok-dialog
 		size="s"
 		tone="negative"

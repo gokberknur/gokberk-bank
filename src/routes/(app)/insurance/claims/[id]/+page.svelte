@@ -4,7 +4,7 @@
 	// an adjuster decides, the decision once it lands (calm-positive when approved,
 	// calm-factual when declined — never blame), what I filed (my account + the
 	// evidence), and the claim's documents (deferred to the vault). While the claim is
-	// open I can withdraw it — a forced-decision danger dialog that names the reference,
+	// open I can withdraw it — a forced-decision negative dialog that names the reference,
 	// since withdrawing can't be undone. On confirm the page re-flows live through the
 	// reactive bridge: the status becomes Withdrawn and the action retires.
 	//

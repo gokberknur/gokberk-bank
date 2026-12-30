@@ -4,7 +4,7 @@
 	// its status + schedule as a dl "meta" block, lists every past run as a display-only
 	// RecordList joined against the V03 orders, and carries the three controls that matter:
 	// Edit (amount + cadence, in a side drawer), Pause (reversible — a gok-switch, optimistic
-	// + a toast, no dialog) and Stop (final — a forced-decision danger dialog). Status reads
+	// + a toast, no dialog) and Stop (final — a forced-decision negative dialog). Status reads
 	// as rule + glyph + word, never colour alone. Money is integer minor units; the
 	// projections are indicative. Not-found falls to an empty state.
 	import { page } from '$app/state';
@@ -126,7 +126,7 @@
 		else plans.resume(plan.id);
 	}
 
-	// Stop · final. Gated behind a forced-decision danger dialog; on confirm the plan is
+	// Stop · final. Gated behind a forced-decision negative dialog; on confirm the plan is
 	// stopped and we return to the list.
 	function confirmStop() {
 		if (!plan) return;

@@ -134,7 +134,7 @@
 		}
 	}
 
-	// ── Cancel · withdraws a live link, so it's confirmed in a danger dialog. ──
+	// ── Cancel · withdraws a live link, so it's confirmed in a negative dialog. ──
 	function askCancel() {
 		confirmOpen = true;
 	}
@@ -271,7 +271,7 @@
 	</div>
 </gok-drawer>
 
-<!-- Cancel confirm · withdrawing a live link is the guarded act (danger, no scrim dismiss). -->
+<!-- Cancel confirm · withdrawing a live link is the guarded act (negative, no scrim dismiss). -->
 <gok-dialog
 	tone="negative"
 	size="s"

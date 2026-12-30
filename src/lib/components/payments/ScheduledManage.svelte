@@ -5,7 +5,7 @@
 	// (each column's string `format`), so nothing clips at 390px. A row drawer carries
 	// the detail and the two controls that matter: Pause and Cancel. Pause is
 	// *reversible* — a gok-switch, optimistic + a toast, no dialog; Cancel is *final*,
-	// so it's gated behind a forced-decision danger dialog. Status travels by the
+	// so it's gated behind a forced-decision negative dialog. Status travels by the
 	// badge's rule + a glyph + the word, never colour alone. rows is spread fresh each
 	// revision so a pause/cancel re-renders.
 	//
@@ -189,7 +189,7 @@
 		else schedule.resume(selected.id);
 	}
 
-	// ── Cancel · final. Gated behind a forced-decision danger dialog; on confirm the
+	// ── Cancel · final. Gated behind a forced-decision negative dialog; on confirm the
 	// item is cancelled and the drawer closes, so the row leaves the active table. ──
 	function askCancel() {
 		confirmOpen = true;
