@@ -178,9 +178,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -192,9 +190,7 @@
 
 	.field-hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -206,9 +202,7 @@
 	}
 
 	.emblem-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 	}
@@ -226,13 +220,12 @@
 		inline-size: 2.75rem;
 		block-size: 2.75rem;
 		padding: 0;
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		background: var(--gok-color-surface);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-m);
 		cursor: pointer;
-		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.emblem-btn:hover {

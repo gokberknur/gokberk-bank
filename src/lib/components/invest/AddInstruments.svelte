@@ -230,9 +230,7 @@
 	}
 
 	.field-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -242,11 +240,9 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border-strong);
 		border-radius: var(--gok-radius-m);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		/* The control-text role, not a content role — DS 0.6.0 put every interactive control on
+		/* The control type role, not a content role — DS 0.6.0 put every interactive control on
 		   14/20, and this field sits in a dialog beside gok-* controls. */
-		font-size: var(--gok-density-control-text-size);
-		line-height: var(--gok-density-control-text-line);
+		font: var(--gok-density-control-type);
 		color: var(--gok-color-text);
 	}
 
@@ -263,9 +259,7 @@
 	.note {
 		margin: 0;
 		padding-block: var(--gok-space-400);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 		text-align: center;
 	}
@@ -342,8 +336,7 @@
 	}
 
 	.opt-name {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -359,17 +352,15 @@
 	}
 
 	.opt-type {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		color: var(--gok-color-text-muted);
 	}
 
 	.opt-price {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 

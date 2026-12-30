@@ -146,7 +146,7 @@
 					<p class="identity-kind gok-eyebrow">{cardTypeLabel} card · {networkLabel}</p>
 					<p class="identity-pan gok-tabular-nums">•• {card.last4}</p>
 				</div>
-				<gok-tag size="s" variant="readonly" dot={status === 'Frozen'}>{status}</gok-tag>
+				<gok-tag size="s" readonly dot={status === 'Frozen'}>{status}</gok-tag>
 			</div>
 		</header>
 
@@ -256,7 +256,7 @@
 				<ul class="region-tags">
 					{#each card.controls.regions as code (code)}
 						<li>
-							<gok-tag variant="readonly" dot={code === card.controls.homeRegion}>
+							<gok-tag readonly dot={code === card.controls.homeRegion}>
 								{regionName(code)}{code === card.controls.homeRegion ? ' (home)' : ''}
 							</gok-tag>
 						</li>
@@ -269,7 +269,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -284,9 +284,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -321,9 +319,8 @@
 
 	.identity-pan {
 		margin: 0;
+		font: var(--gok-type-body-large);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
 		color: var(--gok-color-text);
 	}
 
@@ -337,9 +334,7 @@
 
 	.help {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -372,9 +367,7 @@
 	}
 
 	.setting-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -386,10 +379,8 @@
 
 	.field-message {
 		margin: 0;
-		min-block-size: var(--gok-type-body-small-line);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 
@@ -412,9 +403,7 @@
 
 	.anywhere {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

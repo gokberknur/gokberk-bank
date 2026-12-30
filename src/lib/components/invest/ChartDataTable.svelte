@@ -86,7 +86,7 @@
 					columns,
 					rows,
 					getRowId,
-					paginated: true,
+					mode: 'paged',
 					pageSize: 12,
 					accessibleLabel: 'Price and indicator data'
 				})}
@@ -106,9 +106,7 @@
 	}
 
 	.view-data-summary {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		cursor: pointer;
 	}
@@ -132,9 +130,7 @@
 
 	.view-data-caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

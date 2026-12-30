@@ -19,6 +19,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: T) => string;
 	};
 
@@ -45,7 +46,7 @@
 		selectedId?: string | null;
 		/** Optional. When provided, rows are interactive (a full-row click/tap opens the record via
 		 * onselect). When omitted, the list is display-only: mobile rows render as inert cards, and the
-		 * desktop table drops selection/row-activate wiring and runs selection-mode="none". */
+		 * desktop table drops selection/gok-row-activate wiring and runs selection-mode="none". */
 		onselect?: (row: T) => void;
 		/** Forwarded from gok-table's own gok-sort event; null when sorting is cleared. RecordList stays generic and does not interpret it. */
 		onsort?: (sort: { key: string; direction: 'asc' | 'desc' } | null) => void;
@@ -93,11 +94,11 @@
 	}
 
 	// A no-op attachment used in place of a listener when the list is display-only — keeps the
-	// row-activate / selection-change listeners genuinely off the element (never attached), so an
+	// gok-row-activate / gok-selection-change listeners genuinely off the element (never attached), so an
 	// inert table has no click handlers to fire.
 	const noEffect = () => {};
 
-	// gok-table fires row-activate on a full-row click or Enter (independent of selection
+	// gok-table fires gok-row-activate on a full-row click or Enter (independent of selection
 	// mode) — this is the "open this record" gesture, matching the mobile card's full-row tap.
 	function handleActivate(e: Event) {
 		const id = (e as CustomEvent<{ id?: string }>).detail?.id;
@@ -110,8 +111,8 @@
 	// can react (e.g. blank a running-balance column off the canonical order). We never
 	// interpret the sort or touch `rows` here — RecordList stays generic.
 	function handleSort(e: Event) {
-		const detail = (e as CustomEvent<{ key: string; direction: 'asc' | 'desc' }>).detail;
-		onsort?.(detail ?? null);
+		const { sort } = (e as CustomEvent<{ sort: { key: string; direction: 'asc' | 'desc' }[] }>).detail;
+		onsort?.(sort[0] ?? null);
 	}
 
 	// Mobile pagination is a simple "show more" reveal (no column sorting on
@@ -188,13 +189,13 @@
 	<gok-table
 		selection-mode={onselect ? selectionMode : 'none'}
 		class={{ 'is-interactive': !!onselect }}
-		paginated={paginated}
+		mode={paginated ? 'paged' : 'none'}
 		page-size={pageSize}
 		accessible-label={accessibleLabel}
 		{@attach setProps({ columns, rows, getRowId, selection: selectedId ? [selectedId] : [], renderCell })}
 		{@attach onselect ? on('gok-selection-change', handleSelection) : noEffect}
 		{@attach on('gok-sort', handleSort)}
-		{@attach onselect ? on('row-activate', handleActivate) : noEffect}
+		{@attach onselect ? on('gok-row-activate', handleActivate) : noEffect}
 	>
 		{#if caption}
 			<div slot="caption">{@render caption()}</div>
@@ -216,7 +217,7 @@
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
 	}
 
-	/* Interactive body rows open a record on click (gok-table row-activate → onselect); signal it
+	/* Interactive body rows open a record on click (gok-table gok-row-activate → onselect); signal it
 	   with a pointer. Scoped to the .is-interactive host so an inert (display-only) table shows no
 	   pointer. Uses gok-table's public ::part(row) API — never reaches into its shadow DOM. */
 	gok-table.is-interactive::part(row) {
@@ -264,14 +265,12 @@
 	}
 
 	.rec-title {
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.rec-meta {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -285,8 +284,7 @@
 	}
 
 	.rec-fig {
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		white-space: nowrap;
 	}

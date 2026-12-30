@@ -104,15 +104,13 @@
 		gap: var(--gok-space-100);
 		margin: 0;
 		margin-block-start: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.arrow {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 	}
 
 	.cta {
@@ -136,9 +134,7 @@
 		margin: 0;
 		padding-block-start: var(--gok-space-200);
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.trend-term {

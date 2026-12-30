@@ -125,19 +125,14 @@
 	.reward {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-5-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-5-line);
+		font: var(--gok-type-headline-5);
 		color: var(--gok-color-text);
 	}
 
 	.terms {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -152,9 +147,7 @@
 
 	.validity {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

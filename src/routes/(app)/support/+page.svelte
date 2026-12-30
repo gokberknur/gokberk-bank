@@ -125,7 +125,6 @@
 		eyebrow="Support"
 		heading="How can I help myself today?"
 		caption="Most answers are a search away. If I still need a hand, I can raise a ticket and I’ll hear back soon — usually within a day."
-		trim
 	>
 		<gok-button slot="actions" variant="secondary" {@attach on('click', scrollToRaise)}>
 			Raise a ticket
@@ -264,7 +263,7 @@
 					label="Attach a file"
 					accept="image/*,application/pdf"
 					multiple
-					max-size={10 * 1024 * 1024}
+					max-size={10_000_000}
 					helper="Optional. Nothing is really uploaded in this demo."
 				></gok-file-upload>
 
@@ -300,7 +299,12 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
+	}
+
+	/* Leaves room for the action beside the text; a full-width caption wraps it to the next line. */
+	gok-page-header::part(caption) {
+		max-inline-size: var(--measure-panel);
 	}
 
 	/* --- Section scaffolding --- */
@@ -312,6 +316,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--gok-space-400);
+	}
+
+	/* The page header sits closer to the first section than sections sit to each other. */
+	.help {
+		margin-block-start: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.block-title {
@@ -352,9 +361,7 @@
 
 	.article-summary {
 		padding-block: var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 		cursor: pointer;
@@ -364,18 +371,14 @@
 		margin: 0;
 		padding-block-end: var(--gok-space-400);
 		max-inline-size: 60ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* --- Tickets --- */
 	.quiet {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -424,17 +427,14 @@
 	}
 
 	.ticket-subject {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 	}
 
 	.ticket-ref {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -445,9 +445,7 @@
 	}
 
 	.ticket-date {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -491,18 +489,14 @@
 
 	.chat-title {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 	}
 
 	.chat-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -521,9 +515,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

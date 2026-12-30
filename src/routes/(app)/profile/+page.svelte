@@ -39,7 +39,7 @@
 					<p class="kyc-eyebrow gok-eyebrow">My level</p>
 					<div class="kyc-name-row">
 						<span class="kyc-name">{kyc.label}</span>
-						<gok-tag variant="readonly" size="m">{kyc.label}</gok-tag>
+						<gok-tag readonly size="m">{kyc.label}</gok-tag>
 					</div>
 				</div>
 				{#if verified}
@@ -102,7 +102,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -124,9 +124,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -174,9 +172,7 @@
 	}
 
 	.kyc-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -186,9 +182,7 @@
 		align-items: center;
 		gap: var(--gok-space-100);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -205,9 +199,7 @@
 
 	.kyc-unlocks {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -230,18 +222,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -267,7 +255,7 @@
 		padding: var(--gok-space-400);
 		text-decoration: none;
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.link-row:first-child {
@@ -290,17 +278,13 @@
 	}
 
 	.link-title {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.link-sub {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -536,7 +536,7 @@
 
 <!-- E-sign (D02): a forced-decision agreement with a consent box + step-up. -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="m"
 	heading="Sign my credit agreement"
 	no-dismiss
@@ -599,7 +599,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -621,9 +621,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -653,16 +651,13 @@
 	}
 
 	.slider-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.slider-value {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
+		font-weight: var(--gok-font-weight-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -717,7 +712,7 @@
 		border-radius: var(--gok-radius-pill);
 		border: var(--gok-border-width-strong) solid var(--gok-color-primary);
 		background: var(--gok-color-surface);
-		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.slider::-moz-range-thumb {
@@ -741,9 +736,8 @@
 	.slider-bounds {
 		display: flex;
 		justify-content: space-between;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -763,9 +757,7 @@
 
 	.card-caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -792,32 +784,26 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	/* The headline figure of each ledger reads a touch larger — still neutral. */
 	.row-lead dd {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
+		font-weight: var(--gok-font-weight-regular);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	/* --- Step 3 · finances --- */
@@ -828,19 +814,15 @@
 
 	/* The reserved message line keeps its height whether or not it holds an error. */
 	.field-error {
-		min-block-size: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 
 	.consent {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -851,9 +833,7 @@
 	}
 
 	.disclosure-summary {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		cursor: pointer;
 	}
@@ -872,7 +852,7 @@
 	.outcome {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 
 	.checking {
@@ -908,9 +888,7 @@
 
 	.rep-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -920,9 +898,7 @@
 		gap: var(--gok-space-300);
 		margin: 0;
 		padding-inline-start: var(--gok-space-400);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -964,18 +940,14 @@
 	.withdrawal {
 		max-inline-size: var(--measure-form);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* --- E-sign dialog --- */
 	.sign-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -1006,9 +978,7 @@
 
 	.stepup-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -1017,9 +987,7 @@
 		align-items: center;
 		gap: var(--gok-space-200);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

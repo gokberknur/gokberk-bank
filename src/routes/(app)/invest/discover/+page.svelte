@@ -216,7 +216,7 @@
 	/* Single column, section rhythm, NO page-level measure cap (the shell's .main-inner
 	   already caps the content column — this page fills it). */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── In-page jump-nav (CV-LAY-6) — calm, mono, sentence-case, a hairline rule below. ── */
@@ -232,9 +232,8 @@
 	}
 
 	.jump-link {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		color: var(--gok-color-text-muted);
 		text-decoration: none;
 	}
@@ -302,13 +301,11 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-pill);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		white-space: nowrap;
 		cursor: pointer;
-		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.cat-tab:hover {
@@ -352,9 +349,7 @@
 
 	.movers-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -399,9 +394,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

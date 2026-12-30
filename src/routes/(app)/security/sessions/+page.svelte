@@ -3,7 +3,7 @@
 	// session is low-stakes and reversible-feel, so it runs directly (optimistic
 	// toast, no step-up). "Sign out everywhere" is consequential: it opens the
 	// step-up gate first, and on verify the forced-decision SignOutAllDialog
-	// (tone="danger" no-dismiss) makes the deliberate final choice before the mutation
+	// (tone="negative" no-dismiss) makes the deliberate final choice before the mutation
 	// runs. It only appears when I'm signed in somewhere other than here.
 	import { security, type Session } from '$lib/state/security.svelte';
 	import SessionList from '$lib/components/security/SessionList.svelte';
@@ -97,9 +97,7 @@
 
 	.area-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -111,9 +109,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -138,13 +134,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-outline:hover {
@@ -158,9 +152,7 @@
 
 	.all-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 </style>

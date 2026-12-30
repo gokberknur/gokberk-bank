@@ -71,6 +71,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: Fund) => string;
 	};
 
@@ -83,6 +84,8 @@
 			label: 'Name',
 			primary: true,
 			sortable: true,
+			// Fits the longest fund name: the table scrolls before it cuts one.
+			minWidth: '21rem',
 			format: (_v, row) => `${row.name} · ${row.ticker}`
 		},
 		{ key: 'assetClass', label: 'Asset class', width: '8rem', format: (v) => v as string },
@@ -127,7 +130,7 @@
 
 	// Controlled sort: the funds state owns it; the table reflects the chevron from
 	// this prop and we route header clicks back through funds.toggleSort.
-	const sort = $derived({ key: funds.sortKey, direction: funds.sortDir });
+	const sort = $derived([{ key: funds.sortKey, direction: funds.sortDir }]);
 
 	function onSort(e: Event) {
 		const detail = (e as CustomEvent<{ key: string | null }>).detail;
@@ -336,7 +339,7 @@
 	/* No own cap: the page canvas is the shell's, so this route sits on the same measure as
 	   every other page instead of a bespoke one. */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Header ── */
@@ -358,9 +361,7 @@
 
 	.head-caption {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -386,9 +387,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
@@ -419,9 +418,7 @@
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
 		max-inline-size: 40ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -439,25 +436,20 @@
 	}
 
 	.sheet-ticker {
+		font: var(--gok-type-body-large);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.sheet-meta {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.sheet-objective {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -479,18 +471,14 @@
 
 	.fact dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.fact dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -536,9 +524,7 @@
 		padding: var(--gok-space-100) var(--gok-space-200);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-pill);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -548,9 +534,7 @@
 		margin: 0;
 		padding-block-start: var(--gok-space-300);
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 

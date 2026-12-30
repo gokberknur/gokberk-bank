@@ -246,7 +246,7 @@
 					</div>
 				{:else}
 					<gok-alert status="warning">
-						<span slot="title">The name doesn’t match</span>
+						<span slot="heading">The name doesn’t match</span>
 						The account holder is registered as <strong>{cop.accountName}</strong>, not “{wizard.data.name.trim()}”.
 						Check you have the right account before you continue — once money is sent, it can’t be
 						pulled back.
@@ -294,7 +294,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -326,17 +326,13 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -376,9 +372,7 @@
 
 	.cop-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -411,9 +405,7 @@
 
 	.row-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		text-align: end;
 	}

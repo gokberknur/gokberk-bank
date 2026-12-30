@@ -39,7 +39,7 @@
 					<div class="name-row">
 						<h3 class="plan-name gok-headline-6">{plan.name}</h3>
 						{#if isCurrent}
-							<gok-badge variant="success" size="s">Current plan</gok-badge>
+							<gok-badge status="success" size="s">Current plan</gok-badge>
 						{/if}
 					</div>
 					<p class="plan-blurb">{plan.blurb}</p>
@@ -143,18 +143,14 @@
 
 	.plan-blurb {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* Price — equal weight to the perks, stated plainly. */
 	.plan-fee {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -173,9 +169,7 @@
 		display: flex;
 		align-items: flex-start;
 		gap: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 

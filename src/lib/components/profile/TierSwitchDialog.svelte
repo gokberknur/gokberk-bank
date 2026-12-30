@@ -54,7 +54,7 @@
 <gok-dialog
 	size="s"
 	no-dismiss
-	tone={upgrade ? undefined : 'danger'}
+	tone={upgrade ? undefined : 'negative'}
 	heading={to ? `Switch to ${to}?` : 'Switch plan?'}
 	{@attach setProps({ open })}
 	{@attach on('gok-close', close)}
@@ -114,9 +114,7 @@
 
 	.line {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -147,15 +145,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.status-confirm:hover {

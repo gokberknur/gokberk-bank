@@ -280,9 +280,7 @@
 	.grid {
 		inline-size: 100%;
 		border-collapse: collapse;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.grid th,
@@ -316,13 +314,11 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font: inherit;
+		font: var(--gok-type-caption);
+		font-family: var(--gok-font-family-mono);
 		color: inherit;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		cursor: pointer;
 	}
 
@@ -384,8 +380,9 @@
 	}
 
 	.sym-name {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
+		/* Bold from the row's <th> in the table, regular in the phone card. */
+		font-weight: inherit;
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -459,8 +456,7 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--gok-space-300);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.card-last {
@@ -469,8 +465,7 @@
 	}
 
 	.card-sub {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
 	}
 
 	.card-buy {

@@ -103,7 +103,7 @@
 	.settings {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 
 	.rows {
@@ -142,9 +142,7 @@
 	.setting-note {
 		margin: 0;
 		max-inline-size: var(--measure-panel);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 </style>

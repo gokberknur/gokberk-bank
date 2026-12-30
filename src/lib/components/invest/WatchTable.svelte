@@ -199,9 +199,7 @@
 	.grid {
 		inline-size: 100%;
 		border-collapse: collapse;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.grid th,
@@ -235,13 +233,11 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font: inherit;
+		font: var(--gok-type-caption);
+		font-family: var(--gok-font-family-mono);
 		color: inherit;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		cursor: pointer;
 	}
 
@@ -308,8 +304,9 @@
 	}
 
 	.sym-name {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
+		/* Bold from the row's <th>. */
+		font-weight: inherit;
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -354,7 +351,7 @@
 		border: var(--gok-border-width-hairline) solid transparent;
 		border-radius: var(--gok-radius-s);
 		background: none;
-		font-size: var(--gok-type-body-large-size);
+		font: var(--gok-type-body-large);
 		line-height: 1;
 		color: var(--gok-color-text-muted);
 		cursor: pointer;

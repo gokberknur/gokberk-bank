@@ -230,6 +230,7 @@
 							<gok-progress
 								size="s"
 								format="percent"
+								show-value
 								label={`${label} budget — ${eur(p.spentMinor)} of ${eur(p.limitMinor)} spent`}
 								style:--gok-progress-fill-color={fillColor}
 								{@attach setProps({ value: barValue, max: 1 })}
@@ -391,7 +392,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* Clear of the pinned top bar when the jump nav lands on a section. */
@@ -448,9 +449,7 @@
 	}
 
 	.legend-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -461,17 +460,16 @@
 	}
 
 	.legend-value {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 	}
 
 	.legend-share {
 		min-inline-size: 3rem;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		text-align: end;
 		color: var(--gok-color-text-muted);
 	}
@@ -480,9 +478,7 @@
 	.budgets-empty,
 	.subs-empty {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -509,9 +505,7 @@
 	}
 
 	.budget-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -544,9 +538,7 @@
 	}
 
 	.budget-figures {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -605,9 +597,7 @@
 
 	.ledger-label {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -621,9 +611,7 @@
 		align-items: baseline;
 		gap: var(--gok-space-100);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -659,18 +647,15 @@
 
 	.merchant-rank {
 		min-inline-size: 1.5rem;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
 	.merchant-name {
 		flex: 1 1 auto;
 		min-inline-size: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -678,17 +663,14 @@
 	}
 
 	.merchant-count {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
 	.merchant-amount {
 		min-inline-size: 5rem;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		text-align: end;
 		color: var(--gok-color-text);
 	}
@@ -706,9 +688,7 @@
 
 	.sub-merchant {
 		grid-column: 1 / 2;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -716,18 +696,15 @@
 	.sub-amount {
 		grid-column: 2 / 3;
 		grid-row: 1 / 2;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		text-align: end;
 		color: var(--gok-color-text);
 	}
 
 	.sub-cadence {
 		grid-column: 1 / 2;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--gok-color-text-muted);
@@ -735,18 +712,15 @@
 
 	.sub-next {
 		grid-column: 2 / 3;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		text-align: end;
 		color: var(--gok-color-text-muted);
 	}
 
 	.subs-caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -775,9 +749,7 @@
 
 	.mom-name {
 		flex: 1 1 auto;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -788,16 +760,15 @@
 	}
 
 	.mom-current {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 	}
 
 	.mom-prior {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -808,9 +779,7 @@
 		gap: var(--gok-space-100);
 		min-inline-size: 6rem;
 		justify-content: flex-end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -828,8 +797,8 @@
 	}
 
 	.delta-pct {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 	}
 
 	/* ── Empty ── */
@@ -845,9 +814,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// V07 · The network forced-decision — the heart of a crypto send. A
-	// `gok-dialog tone="danger" no-dismiss` that names the network, the amount, the
+	// `gok-dialog tone="negative" no-dismiss` that names the network, the amount, the
 	// recipient, and the network fee, and states the irreversibility plainly and
 	// calmly (no scare-mongering). It traps focus and offers exactly two choices:
 	// go Back, or the deliberate destructive confirm. That confirm is outline/text
@@ -47,7 +47,7 @@
 </script>
 
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Confirm send"
 	no-dismiss
@@ -100,9 +100,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -124,25 +122,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	.actions {
@@ -164,15 +157,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-confirm:hover {

@@ -112,7 +112,7 @@
 		aspect-ratio: 1.586; /* ISO/IEC 7810 ID-1 — 85.6 × 53.98mm */
 		inline-size: 100%;
 		border-radius: var(--gok-radius-l);
-		box-shadow: var(--gok-shadow-2);
+		box-shadow: var(--gok-shadow-overlay);
 		overflow: hidden;
 		isolation: isolate;
 		user-select: none;
@@ -190,7 +190,7 @@
 	}
 
 	.wordmark {
-		font-family: var(--gok-font-family-display);
+		font-family: var(--gok-font-family-text);
 		font-size: 9cqi;
 		font-weight: var(--gok-font-weight-semibold);
 		line-height: 1;
@@ -199,7 +199,7 @@
 
 	.network {
 		font-size: 6.5cqi;
-		font-weight: var(--gok-font-weight-bold);
+		font-weight: var(--gok-font-weight-semibold);
 		letter-spacing: 0.14em;
 		line-height: 1;
 	}
@@ -331,7 +331,7 @@
 
 	@media (prefers-reduced-motion: no-preference) {
 		.card {
-			transition: box-shadow var(--gok-motion-duration-moderate) var(--gok-motion-ease-standard);
+			transition: box-shadow var(--gok-motion-duration-moderate) var(--gok-motion-ease);
 		}
 	}
 </style>

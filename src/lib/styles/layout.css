@@ -44,7 +44,7 @@
 	.page-grid {
 		display: grid;
 		grid-template-columns: repeat(var(--gok-grid-columns), minmax(0, 1fr));
-		gap: var(--gok-space-section) var(--gok-grid-gutter);
+		gap: var(--gok-space-900) var(--gok-grid-gutter);
 	}
 
 	/*
@@ -256,25 +256,29 @@
 	 * text box occupies a whole number of grid steps and stacks flush". Same mechanism as the
 	 * reserved validation-message line (patterns.md §3, CV-FRM-3).
 	 *
+	 * Rem literals, because a type role is one `font` value and has no line-height token to read,
+	 * and `1lh` would measure the wrapper's own font. In order: eyebrow, headline-2, headline-4,
+	 * body-small.
+	 *
 	 * True `grid-template-rows: subgrid` through a card would be cheaper still, but `gok-card`'s
 	 * shadow tree exposes no `part` on its `.content` wrapper, so the subgrid chain cannot reach
 	 * the card's regions. Logged in docs/dogfooding/findings.md; when the DS ships that part,
 	 * these three rules can be replaced by one subgrid declaration.
 	 */
 	.page-grid .line-eyebrow {
-		min-block-size: var(--gok-type-eyebrow-line);
+		min-block-size: 1rem;
 	}
 
 	.page-grid .line-figure {
-		min-block-size: var(--gok-type-metric-line);
+		min-block-size: 2.25rem;
 	}
 
 	.page-grid .line-figure-s {
-		min-block-size: var(--gok-type-metric-small-line);
+		min-block-size: 1.5rem;
 	}
 
 	.page-grid .line-delta {
-		min-block-size: var(--gok-type-body-small-line);
+		min-block-size: 1.25rem;
 	}
 
 	/* ─────────────  DEBUG OVERLAY  ─────────────

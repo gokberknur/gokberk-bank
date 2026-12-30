@@ -3,7 +3,7 @@
 	// future payment. Four steps on the F05 wizard model (recipient+amount → how & when
 	// [frequency/start/end] → projected balance → review), then a forced-decision confirm and
 	// a calm success view. Scheduling a future commitment IS deliberate, so the final
-	// confirm is a forced-decision gok-dialog (tone="danger", no-dismiss); a recurring
+	// confirm is a forced-decision gok-dialog (tone="negative", no-dismiss); a recurring
 	// standing order over a threshold (≥ €1,000 or an until-cancelled mandate) is gated
 	// behind a step-up re-auth first. A projected overdraw is surfaced reward-early as a
 	// loud gok-alert, never a hard block — it's my call.
@@ -464,7 +464,7 @@
 				<section class="step-fields wide" aria-label="Projected balance">
 					{#if projectionOverdraws && firstOverdraw}
 						<gok-alert status="warning">
-							<span slot="title">This would overdraw {selectedWallet?.name ?? 'my wallet'}</span>
+							<span slot="heading">This would overdraw {selectedWallet?.name ?? 'my wallet'}</span>
 							A run on {formatDate(firstOverdraw.dateIso)} takes the projected balance below zero. I
 							can still schedule it — I'll just need funds in by then.
 						</gok-alert>
@@ -570,9 +570,9 @@
 	onCancel={onStepUpCancel}
 />
 
-<!-- The deliberate commit: a forced-decision dialog (no-dismiss, danger tone). -->
+<!-- The deliberate commit: a forced-decision dialog (no-dismiss, negative tone). -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Schedule this payment"
 	no-dismiss
@@ -604,7 +604,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -612,7 +612,7 @@
 		flex-direction: column;
 		gap: var(--gok-space-200);
 		/* Trim the sparse header→content gap to the standard ~32px (PAY-U-04). */
-		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-section));
+		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.eyebrow {
@@ -629,9 +629,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -649,9 +647,7 @@
 
 	.quiet {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -696,23 +692,17 @@
 	}
 
 	.run-day {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.run-shift {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.run-amount {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 		text-align: end;
 	}
@@ -722,9 +712,7 @@
 		flex-direction: column;
 		align-items: flex-end;
 		gap: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		text-align: end;
 	}
@@ -744,10 +732,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		font-weight: var(--gok-font-weight-medium);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-status-error);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
@@ -761,16 +748,16 @@
 		block-size: 1rem;
 		border: var(--gok-border-width-strong) solid currentcolor;
 		border-radius: var(--gok-radius-pill);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
+		font-weight: var(--gok-font-weight-medium);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		line-height: 1;
 	}
 
 	.runs-note {
 		margin: var(--gok-space-300) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -797,18 +784,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -819,9 +802,7 @@
 	/* --- Confirm dialog --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

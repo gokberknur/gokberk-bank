@@ -193,7 +193,7 @@
 					<span class="gok-tabular-nums">{receipt.from}</span> converted
 				</h1>
 
-				<gok-tag size="m" dot variant="selected">Converted</gok-tag>
+				<gok-tag size="m" dot selected>Converted</gok-tag>
 
 				<p class="outcome-body">
 					I converted <span class="gok-tabular-nums">{receipt.from}</span> into
@@ -319,7 +319,7 @@
 					<dd class="row-inline">
 						{#if noMarkup}
 							No markup
-							<gok-badge variant="success" size="s">No markup</gok-badge>
+							<gok-badge status="success" size="s">No markup</gok-badge>
 						{:else}
 							<span class="gok-tabular-nums">{marginBps / 100}% margin</span>
 						{/if}
@@ -344,9 +344,9 @@
 	{/if}
 </div>
 
-<!-- The forced-decision gate (standard value). Danger tone, no-dismiss. -->
+<!-- The forced-decision gate (standard value). Negative tone, no-dismiss. -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Convert {fromLabel}?"
 	no-dismiss
@@ -401,7 +401,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -409,7 +409,7 @@
 		flex-direction: column;
 		gap: var(--gok-space-200);
 		/* Trim the sparse header→content gap to the standard ~32px (PAY-U-04). */
-		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-section));
+		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.eyebrow {
@@ -425,9 +425,7 @@
 
 	.head-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -459,12 +457,11 @@
 		border-radius: var(--gok-radius-pill);
 		background: var(--gok-color-surface);
 		color: var(--gok-color-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		cursor: pointer;
 		transition:
-			border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			border-color var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.swap:hover {
@@ -479,9 +476,7 @@
 
 	.same-pair {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -493,11 +488,9 @@
 	}
 
 	.validation {
-		min-block-size: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 
@@ -513,9 +506,7 @@
 
 	.countdown {
 		margin: var(--gok-space-300) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -536,25 +527,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	.row-inline {
@@ -572,9 +558,7 @@
 	/* --- Confirm dialog --- */
 	.confirm-body {
 		margin: 0 0 var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -616,9 +600,7 @@
 
 	.outcome-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

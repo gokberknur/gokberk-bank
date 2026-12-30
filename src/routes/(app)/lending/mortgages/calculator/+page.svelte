@@ -321,7 +321,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Header ── */
@@ -343,9 +343,7 @@
 
 	.head-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -373,10 +371,7 @@
 	}
 
 	.calc-summary-value {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
 		color: var(--gok-color-text);
 	}
 
@@ -385,7 +380,7 @@
 	.layout {
 		display: grid;
 		grid-template-columns: subgrid;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 		align-items: start;
 	}
 
@@ -414,9 +409,8 @@
 
 	.field-readout {
 		margin: 0;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -426,9 +420,7 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -454,9 +446,8 @@
 	.range-scale {
 		display: flex;
 		justify-content: space-between;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -492,11 +483,8 @@
 
 	.ledger-monthly {
 		margin: 0;
-		font-family: var(--gok-type-metric-family);
-		font-size: var(--gok-type-metric-size);
-		font-weight: var(--gok-type-metric-weight);
-		line-height: var(--gok-type-metric-line);
-		letter-spacing: var(--gok-type-metric-tracking);
+		font: var(--gok-type-headline-2);
+		letter-spacing: var(--gok-type-headline-2-tracking);
 		color: var(--gok-color-text);
 	}
 
@@ -522,26 +510,20 @@
 
 	.ledger-label {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.ledger-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.ledger-hint {
 		margin: 0;
 		margin-block-start: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -555,9 +537,7 @@
 
 	.share-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -585,9 +565,7 @@
 
 	.chart-summary {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -637,17 +615,13 @@
 
 	.next-text {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.next-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

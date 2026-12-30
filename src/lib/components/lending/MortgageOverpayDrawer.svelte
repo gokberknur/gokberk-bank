@@ -6,7 +6,7 @@
 	// charge (ERC) while it's inside the fixed period, so the review splits two ways:
 	//
 	//   • Within my annual 10% allowance → a calm, no-charge review.
-	//   • Above the allowance, while fixed → an ERC-warning forced decision (a danger,
+	//   • Above the allowance, while fixed → an ERC-warning forced decision (a negative,
 	//     no-dismiss dialog) that names the EXACT charge and the full cost before I can go on.
 	//
 	// Both paths then run a StepUp re-auth, then `ms.commitOverpay`. The math is owned by
@@ -226,9 +226,9 @@
 
 		<!-- The review gate lives inside the drawer so focus stays within its scope. It is
 		     the calm, no-charge review within allowance, and the ERC-warning forced decision
-		     (danger, no-dismiss) above it. -->
+		     (negative, no-dismiss) above it. -->
 		<gok-dialog
-			tone={quote.withinAllowance ? undefined : 'danger'}
+			tone={quote.withinAllowance ? undefined : 'negative'}
 			size="s"
 			heading={quote.withinAllowance ? 'Review overpayment' : 'Early-repayment charge applies'}
 			{@attach setProps({ open: reviewOpen, noDismiss: !quote.withinAllowance })}
@@ -357,9 +357,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -407,18 +405,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -443,9 +437,7 @@
 	/* --- Review / confirm dialog --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -467,15 +459,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.status-confirm:hover {
@@ -506,9 +496,7 @@
 
 	.done-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

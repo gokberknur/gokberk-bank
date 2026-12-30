@@ -195,9 +195,7 @@
 	}
 
 	.field-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -224,11 +222,9 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border-strong);
 		border-radius: var(--gok-radius-m);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		/* The control-text role, not a content role — DS 0.6.0 put every interactive control
+		/* The control type role, not a content role — DS 0.6.0 put every interactive control
 		   on 14/20, and this field sits beside gok-* controls on the discover page. */
-		font-size: var(--gok-density-control-text-size);
-		line-height: var(--gok-density-control-text-line);
+		font: var(--gok-density-control-type);
 		color: var(--gok-color-text);
 	}
 
@@ -299,8 +295,7 @@
 
 	.opt-name {
 		min-inline-size: 0;
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -308,8 +303,7 @@
 	}
 
 	.opt-price {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 		text-align: end;
 	}
@@ -317,9 +311,7 @@
 	.empty {
 		margin: 0;
 		padding: var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -3,7 +3,7 @@ import { test, expect, gotoApp } from '../support/fixtures';
 /**
  * INV-Q01 (S2) — regression guard for the forced-decision order confirm.
  *
- * The `tone="danger" no-dismiss` "Confirm order" dialog must NOT be dismissable by
+ * The `tone="negative" no-dismiss` "Confirm order" dialog must NOT be dismissable by
  * Escape, and Escape must never tear down the parent order-ticket drawer (which
  * silently discards the in-progress order). Today it does both: Escape closes the
  * confirm AND the whole drawer (OrderTicket.closeDrawer lacks the

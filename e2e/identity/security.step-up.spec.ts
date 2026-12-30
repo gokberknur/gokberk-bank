@@ -9,7 +9,7 @@ import { test, expect, gotoApp } from '../support/fixtures';
  *     (regression guard: this log write is only observable via CLIENT-SIDE nav — a
  *     full reload resets the in-memory store to seed, which previously masked it).
  *  3. "Sign out everywhere" hands off from a cancellable step-up gate to a genuine
- *     forced-decision dialog (tone="danger" no-dismiss) that cannot be dismissed by
+ *     forced-decision dialog (tone="negative" no-dismiss) that cannot be dismissed by
  *     Escape — the step-up gate itself stays Escapable at every stage on purpose.
  *
  * Note: gok-dialog exposes an accessible dialog role (native <dialog>, DS 0.10.0+)

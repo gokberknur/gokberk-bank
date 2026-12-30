@@ -601,7 +601,7 @@
 
 					{#if overdraws && firstOverdraw}
 						<gok-alert status="warning">
-							<span slot="title">
+							<span slot="heading">
 								This would take {selectedWallet?.name ?? 'my wallet'} below zero on {formatDate(
 									firstOverdraw.dateIso
 								)}
@@ -635,9 +635,9 @@
 	onCancel={onStepUpCancel}
 />
 
-<!-- The deliberate commit: a forced-decision dialog (no-dismiss, danger tone). -->
+<!-- The deliberate commit: a forced-decision dialog (no-dismiss, negative tone). -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Start this plan"
 	no-dismiss
@@ -667,7 +667,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -675,7 +675,7 @@
 		flex-direction: column;
 		gap: var(--gok-space-200);
 		/* Trim the sparse header→content gap to the standard ~32px. */
-		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-section));
+		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.eyebrow {
@@ -692,9 +692,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -708,9 +706,7 @@
 
 	.quiet {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -729,9 +725,7 @@
 	.basket-legend {
 		padding: 0;
 		margin-block-end: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -760,9 +754,7 @@
 	}
 
 	.more-summary {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 		cursor: pointer;
@@ -804,18 +796,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -826,9 +814,7 @@
 	/* --- Confirm dialog --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

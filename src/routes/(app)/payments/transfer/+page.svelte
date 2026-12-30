@@ -321,7 +321,7 @@
 						<dt>Fee</dt>
 						<dd class="row-inline">
 							No fee
-							<gok-badge variant="success" size="s">No fee</gok-badge>
+							<gok-badge status="success" size="s">No fee</gok-badge>
 						</dd>
 					</div>
 					<div class="row">
@@ -342,9 +342,9 @@
 	{/if}
 </div>
 
-<!-- The irreversible gate: a forced-decision dialog (no-dismiss, danger tone). -->
+<!-- The irreversible gate: a forced-decision dialog (no-dismiss, negative tone). -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Confirm payment"
 	no-dismiss
@@ -400,7 +400,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -408,7 +408,7 @@
 		flex-direction: column;
 		gap: var(--gok-space-200);
 		/* Trim the sparse header→content gap to the standard ~32px (PAY-U-04). */
-		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-section));
+		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.eyebrow {
@@ -439,9 +439,7 @@
 	}
 
 	.from-val {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -455,7 +453,7 @@
 		padding: var(--gok-space-300);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-m);
-		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.payee:hover {
@@ -466,6 +464,11 @@
 		border-color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.payee::part(control) {
+		font: var(--gok-type-body-large);
+	}
+
 	.payee-label {
 		display: flex;
 		flex-wrap: wrap;
@@ -474,9 +477,7 @@
 	}
 
 	.payee-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		color: var(--gok-color-text);
 	}
 
@@ -486,17 +487,14 @@
 
 	.empty-title {
 		margin: 0;
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-5-size);
-		line-height: var(--gok-type-headline-5-line);
+		font: var(--gok-type-headline-5);
+		font-weight: var(--gok-font-weight-regular);
 		color: var(--gok-color-text);
 	}
 
 	.empty-body {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -519,25 +517,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	.row-inline {
@@ -549,9 +542,7 @@
 	/* --- Confirm dialog body + step-up --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -577,9 +568,7 @@
 
 	.stepup-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -588,9 +577,7 @@
 		align-items: center;
 		gap: var(--gok-space-200);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

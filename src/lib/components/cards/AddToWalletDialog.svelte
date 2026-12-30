@@ -152,7 +152,7 @@
 							<span class="wallet-name">
 								{option.label}
 								{#if isAdded(option.wallet)}
-									<gok-tag size="s" variant="readonly">Added</gok-tag>
+									<gok-tag size="s" readonly>Added</gok-tag>
 								{/if}
 							</span>
 							{#if isAdded(option.wallet)}
@@ -206,7 +206,7 @@
 						/>
 					</svg>
 				</span>
-				<gok-tag size="s" variant="selected">Added to {selectedLabel}</gok-tag>
+				<gok-tag size="s" selected>Added to {selectedLabel}</gok-tag>
 				<p class="done-line">
 					My card •• {card.last4} is ready to pay with {selectedLabel} on {DEVICE_NAME}.
 				</p>
@@ -261,10 +261,13 @@
 
 	.lede {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
+	}
+
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.wallet::part(control) {
+		font: var(--gok-type-body-regular);
 	}
 
 	/* The wallet option's stacked label: name (+ Added tag) over a quiet note. */
@@ -278,16 +281,12 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.wallet-note {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -316,17 +315,13 @@
 
 	.row-val {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.trust {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -350,9 +345,7 @@
 
 	.done-line {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

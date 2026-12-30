@@ -65,18 +65,15 @@
 	/* Quiet inline empty — a muted line, not a big empty card (per spec). */
 	.empty-line {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* Quiet running total — a mono/muted caption below the table. */
 	.total-line {
 		margin: var(--gok-space-300) 0 0;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
 		color: var(--gok-color-text-muted);
 	}
 

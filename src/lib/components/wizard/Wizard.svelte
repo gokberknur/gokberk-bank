@@ -61,6 +61,7 @@
 	<gok-progress
 		class="progress"
 		format="fraction"
+		show-value
 		label={wizard.current.title}
 		{@attach setProps({ value: wizard.stepNumber, max: wizard.total })}
 	></gok-progress>
@@ -168,13 +169,11 @@
 		border: none;
 		border-block-start: var(--gok-border-width-strong) solid var(--gok-color-border);
 		background: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		text-align: start;
 		cursor: pointer;
-		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	/* Completed steps: ink rule + a check marker (status by rule + icon, not colour). */
@@ -187,7 +186,7 @@
 	.step.is-current {
 		border-block-start-color: var(--gok-color-primary);
 		color: var(--gok-color-text);
-		font-weight: var(--gok-type-body-large-weight);
+		font-weight: var(--gok-font-weight-regular);
 		cursor: default;
 	}
 
@@ -209,9 +208,8 @@
 		flex: none;
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
 		font-variant-numeric: tabular-nums;
 	}
 

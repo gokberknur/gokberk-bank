@@ -2,7 +2,7 @@
 	// A clickable ledger over the wallet's transactions, via RecordList: a real
 	// <gok-table> on desktop (>=40rem) and a stacked record-card list on mobile.
 	// A full-row click or Enter opens the detail drawer through gok-table's
-	// row-activate event → onselect (rows stay keyboard-accessible); there is no
+	// gok-row-activate event → onselect (rows stay keyboard-accessible); there is no
 	// selection checkbox column — the table runs selection-mode="none". The
 	// running-balance column reads true only in the seed's canonical date-desc
 	// order, so it blanks to an em dash for pending rows and whenever the table is
@@ -36,6 +36,7 @@
 		numeric?: boolean;
 		primary?: boolean;
 		width?: string;
+		minWidth?: string;
 		format?: (value: unknown, row: Transaction) => string;
 	};
 
@@ -62,7 +63,8 @@
 	// changes while the component stays mounted (e.g. navigating between wallets).
 	const columns = $derived<Column[]>([
 		{ key: 'date', label: 'Date', sortable: true, width: '6.5rem', format: (v) => formatDayMonth(v as string) },
-		{ key: 'merchant', label: 'Description', primary: true, sortable: true },
+		// minWidth fits the longest description: the table scrolls before it cuts one.
+		{ key: 'merchant', label: 'Description', primary: true, sortable: true, minWidth: '12rem' },
 		{ key: 'category', label: 'Category', width: '8rem', format: (v) => capitalize(v as string) },
 		{ key: 'type', label: 'Type', width: '6rem', format: (v) => typeLabel(v as TxnType) },
 		{ key: 'status', label: 'Status', width: '7rem', format: (v) => (v === 'pending' ? 'Pending' : 'Settled') },
@@ -156,9 +158,7 @@
 	.caption-count {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -174,9 +174,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

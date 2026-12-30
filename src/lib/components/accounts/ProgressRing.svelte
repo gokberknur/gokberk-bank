@@ -127,7 +127,7 @@
 	.fill {
 		stroke: var(--gok-color-primary);
 		stroke-width: 8;
-		transition: stroke-dashoffset var(--gok-motion-duration-slow) var(--gok-motion-ease-standard);
+		transition: stroke-dashoffset var(--gok-motion-duration-slow) var(--gok-motion-ease);
 	}
 
 	.center {

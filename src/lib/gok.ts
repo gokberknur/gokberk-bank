@@ -67,3 +67,7 @@ import '@gokberknur/design-system/gok-toast-region';
 import '@gokberknur/design-system/gok-toc';
 import '@gokberknur/design-system/gok-toc-item';
 import '@gokberknur/design-system/gok-tooltip';
+import { setStrings } from '@gokberknur/design-system';
+
+// The command menu's no-results line, shown and announced (AppNavbar).
+setStrings({ noCommands: 'No matches — try a different word.' });

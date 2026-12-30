@@ -1,27 +1,25 @@
 // Type lint — keeps a type role from being applied half-way.
 //
-// Why this exists: a type role is a size AND a leading. `--gok-type-body-small-size` without
-// `--gok-type-body-small-line` is not "body-small" — it is 14px sitting on whatever line-height
-// happened to cascade down, which in this app is the page's 24. That paints 14/24: the right
-// size on the wrong grid, 4px taller than the role it claims, and off the 4px baseline the whole
-// spine aligns to. It is invisible in isolation and unmistakable once two of them sit side by
-// side, which is exactly why it spread to 165 rules across 65 files before anyone measured it.
+// Why this exists: a type role is ONE token holding a whole `font` value (family, weight, size and
+// leading together). There are two ways to end up with less than the role, and both are silent.
+// The old form of this mistake, a role's size without its line-height, spread to 165 rules across
+// 65 files before anyone measured it.
 //
-// The design system closed this class inside its own components in 0.6.0 ("line heights are
-// explicit throughout — the `line-height: normal` leak that put text boxes off the 4px grid is
-// closed"). This is the same rule for app-authored CSS, so the app cannot reintroduce it.
+// THE RULES — two, deliberately narrow:
+//   1. A role token (`--gok-type-*`, or `--gok-density-control-type`) is read by `font` and by
+//      nothing else. `font-size: var(--gok-type-body-small)` is invalid, so the browser drops it and
+//      the text keeps whatever size cascaded down; the token lint sees a real token and accepts it.
+//      The `-tracking` tokens belong to `letter-spacing` and are exempt.
+//   2. In a rule whose `font` reads a role, no `font-size`, `line-height`, `font-weight`,
+//      `font-family` or `font-variant-numeric` comes before it. `font` resets all five, so an
+//      earlier one does nothing: a medium label turns regular, a money column loses its tabular
+//      figures.
 //
-// THE RULE — one, deliberately narrow:
-//   A rule that declares `font-size: var(--gok-type-*-size)` must also declare a `line-height`.
+// It does NOT insist on the role's own weight or leading. A glyph centred with `line-height: 1`
+// (an emoji, a badge count, a chevron) or a medium label is a real and correct thing: state it
+// after the `font` line.
 //
-// It does NOT insist the leading be the matching `-line`. A glyph centred with `line-height: 1`
-// (an emoji, a badge count, a chevron) is a real and correct thing, and 13 of those exist. What
-// is never correct is saying nothing, because then the value comes from context rather than from
-// intent. Explicit-and-different is a decision; absent is an accident.
-//
-// Scope: `<style>` blocks in .svelte plus .css files. Reads only `--gok-type-*-size`; the density
-// control-text pair (`--gok-density-control-text-size`) is a component-height concern and is not
-// this rule's business.
+// Scope: `<style>` blocks in .svelte plus .css files.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -31,12 +29,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const EXTS = ['.svelte', '.css'];
 
-// PERMANENT, reasoned exceptions. Empty, and it should stay that way: the rule asks only that a
-// leading be stated, which is always possible. An entry here would mean a rule that genuinely
-// cannot name its own line-height — add it with a reason, not with "legacy".
+// PERMANENT, reasoned exceptions. Empty, and it should stay that way: both rules ask only for the
+// right property and the right order, which is always possible. Add an entry with a reason, not
+// with "legacy".
 const ALLOW = new Map();
 
-const SIZE = /font-size:\s*var\(\s*--gok-type-([\w-]+?)-size\s*\)/g;
+const ROLE = /var\(\s*(--gok-type-(?![\w-]*-tracking\b)[\w-]+|--gok-density-control-type(?![\w-]))/g;
+const RESET_BY_FONT =
+	/(?<![\w-])(font-size|line-height|font-weight|font-family|font-variant-numeric)\s*:/g;
 
 /** The innermost `{...}` containing index `i`, as [openBraceIndex, closeBraceIndex]. */
 function ownBlock(css, i) {
@@ -76,13 +76,16 @@ function ownDeclarations(block) {
 	return out;
 }
 
+/** Where the statement (a declaration or a selector) that ends at `i` starts. */
+function statementStart(css, i) {
+	const before = css.slice(0, i);
+	return Math.max(before.lastIndexOf('}'), before.lastIndexOf('{'), before.lastIndexOf(';')) + 1;
+}
+
 /** The selector immediately preceding a block's opening brace, for the error message. */
 function selectorFor(css, openIndex) {
-	const before = css.slice(0, openIndex);
-	const cut = Math.max(before.lastIndexOf('}'), before.lastIndexOf('{'), before.lastIndexOf(';'));
-	return before
-		.slice(cut + 1)
-		.replace(/\/\*[\s\S]*?\*\//g, '')
+	return css
+		.slice(statementStart(css, openIndex), openIndex)
 		.trim()
 		.replace(/\s+/g, ' ')
 		.slice(0, 60);
@@ -113,19 +116,34 @@ for (const file of walk(SRC)) {
 		regions.push({ css: text, offset: 0 });
 	}
 
-	for (const { css, offset } of regions) {
-		for (const m of css.matchAll(SIZE)) {
+	for (const { css: raw, offset } of regions) {
+		// Blank the comments but keep every index, so prose about a token is not read as CSS.
+		const css = raw.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+
+		for (const m of css.matchAll(ROLE)) {
 			const block = ownBlock(css, m.index);
-			if (!block) continue;
-			const [open, close] = block;
-			if (/line-height\s*:/.test(ownDeclarations(css.slice(open + 1, close)))) continue;
-			const key = `TYPE ${rel}`;
-			if (ALLOW.has(key)) continue;
+			if (!block || ALLOW.has(`TYPE ${rel}`)) continue;
+			const [open] = block;
+			const start = statementStart(css, m.index);
+			const property = css.slice(start, m.index).split(':')[0].trim();
+
+			let problem;
+			if (property !== 'font') {
+				problem =
+					`reads ${m[1]} in ${property}, but the token is a whole font value.` +
+					`\n        Write font: var(${m[1]}); and state what differs from the role after it.`;
+			} else {
+				const lost = [...ownDeclarations(css.slice(open + 1, start)).matchAll(RESET_BY_FONT)];
+				if (lost.length === 0) continue;
+				problem =
+					`sets ${lost.map((l) => l[1]).join(', ')} before font: var(${m[1]}), which resets it.` +
+					`\n        Move it after the font line, or drop it when the role already says so.`;
+			}
 			found.push({
 				file: rel,
 				line: text.slice(0, offset + m.index).split('\n').length,
-				role: m[1],
-				selector: selectorFor(css, open)
+				selector: selectorFor(css, open),
+				problem
 			});
 		}
 	}
@@ -135,15 +153,12 @@ if (found.length > 0) {
 	console.error(`\n✖ type-lint: ${found.length} half-applied type role(s):\n`);
 	for (const v of found) {
 		console.error(`  ${v.file}:${v.line}  ${v.selector}`);
-		console.error(
-			`      → sets --gok-type-${v.role}-size with no line-height, so the leading is inherited.` +
-				`\n        Add line-height: var(--gok-type-${v.role}-line); or state the leading you do want.`
-		);
+		console.error(`      → ${v.problem}`);
 	}
 	console.error('');
 	process.exit(1);
 }
 
 console.log(
-	`✔ type-lint: every --gok-type-*-size states its own leading${ALLOW.size ? ` (${ALLOW.size} reasoned exception(s))` : ''}.`
+	`✔ type-lint: every type role is read by font, with nothing before it to reset${ALLOW.size ? ` (${ALLOW.size} reasoned exception(s))` : ''}.`
 );

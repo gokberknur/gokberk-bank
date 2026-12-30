@@ -448,6 +448,7 @@
 				<gok-progress
 					format="fraction"
 					label="Settled"
+					show-value
 					{@attach setProps({ value: 0, max: sent.length })}
 				></gok-progress>
 				<p class="progress-money gok-tabular-nums">
@@ -463,7 +464,7 @@
 					<li class="track-row">
 						<div class="track-main">
 							<span class="track-name">{row.name}</span>
-							<gok-tag size="s" variant="info">Open</gok-tag>
+							<gok-tag size="s">Open</gok-tag>
 						</div>
 						<span class="track-amount gok-tabular-nums">
 							{formatMoney(row.shareMinor, row.currency)}
@@ -487,7 +488,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -495,7 +496,7 @@
 		flex-direction: column;
 		gap: var(--gok-space-200);
 		/* Trim the sparse header→content gap to the standard ~32px (PAY-U-04). */
-		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-section));
+		margin-block-end: calc(var(--gok-space-600) - var(--gok-space-900));
 	}
 
 	.eyebrow {
@@ -512,9 +513,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -546,9 +545,7 @@
 	.block-sub {
 		margin: 0;
 		max-inline-size: var(--measure-panel);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -577,9 +574,7 @@
 		padding-inline: var(--gok-space-300);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border-strong);
 		border-radius: var(--gok-radius-pill, var(--gok-radius-l));
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -610,7 +605,7 @@
 		border: 0;
 		border-radius: var(--gok-radius-s);
 		background: none;
-		font-size: var(--gok-type-body-regular-size);
+		font: var(--gok-type-body-regular);
 		line-height: 1;
 		color: var(--gok-color-text-muted);
 		cursor: pointer;
@@ -641,9 +636,7 @@
 	}
 
 	.field-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -654,12 +647,10 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border-strong);
 		border-radius: var(--gok-radius-m);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		/* The control-text role, not a content role: DS 0.6.0 put every interactive control on
+		/* The control-type role, not a content role: DS 0.6.0 put every interactive control on
 		   14/20, so a hand-built field reading body-regular would sit 2px larger than the gok-*
 		   controls beside it. Reading the density token keeps it in lockstep from here on. */
-		font-size: var(--gok-density-control-text-size);
-		line-height: var(--gok-density-control-text-line);
+		font: var(--gok-density-control-type);
 		color: var(--gok-color-text);
 	}
 
@@ -676,9 +667,7 @@
 	.note {
 		margin: 0;
 		padding-block: var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -724,9 +713,8 @@
 	}
 
 	.opt-handle {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -769,22 +757,17 @@
 		flex-direction: column;
 		gap: var(--gok-space-100);
 		min-inline-size: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row-hint {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line, var(--gok-type-body-small-line));
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row-amount {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -802,9 +785,7 @@
 		align-items: center;
 		gap: var(--gok-space-200);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -817,11 +798,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--gok-space-200);
-		min-block-size: var(--gok-type-body-regular-line);
+		min-block-size: 1lh;
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 	}
 
 	.remainder.is-balanced {
@@ -855,9 +834,7 @@
 
 	.progress-money {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -892,18 +869,14 @@
 	}
 
 	.track-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.track-amount {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

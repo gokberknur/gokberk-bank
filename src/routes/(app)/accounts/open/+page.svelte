@@ -2,7 +2,7 @@
 	// A03 · Open a new currency wallet — a calm, deep-linkable `gok-dialog` hosted on
 	// its own route (`/accounts/open`). Opening a wallet moves no money (it issues a
 	// fresh account at zero), so this is low-stakes and reversible: a *plain* dialog,
-	// no danger tone, no step-up. Two faces on one surface — pick a currency, then a
+	// no negative tone, no step-up. Two faces on one surface — pick a currency, then a
 	// quiet success panel with the new IBAN/BIC once the account is issued.
 	//
 	// First-person singular throughout: I'm opening MY wallet, I see MY new IBAN. The
@@ -192,17 +192,13 @@
 
 	.note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.summary {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -226,9 +222,7 @@
 
 	.success-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -255,9 +249,7 @@
 
 	.fact dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -275,9 +267,8 @@
 	}
 
 	.ident {
+		font: var(--gok-type-body-regular);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
 		color: var(--gok-color-text);
 	}
 
@@ -289,9 +280,7 @@
 
 	.empty-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -161,7 +161,7 @@
 
 		{#if lastFactor}
 			<gok-alert status="info" open>
-				<span slot="title">This is my only way to sign in</span>
+				<span slot="heading">This is my only way to sign in</span>
 				I can't turn off two-factor while it's the only thing that signs me in. To turn it off, I'll
 				add a passkey first.
 			</gok-alert>
@@ -243,9 +243,7 @@
 
 	.area-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -276,18 +274,14 @@
 
 	.status-title {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.status-meta {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -309,13 +303,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-outline:hover:not(:disabled) {
@@ -375,9 +367,7 @@
 
 	.codes-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -396,9 +386,8 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-s);
 		background: var(--gok-color-surface-strong);
+		font: var(--gok-type-body-regular);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
 		letter-spacing: 0.06em;
 		text-align: center;
 		color: var(--gok-color-text);

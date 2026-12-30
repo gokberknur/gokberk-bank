@@ -64,8 +64,7 @@
 
 <style>
 	.sim-note {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -74,15 +73,13 @@
 		flex-wrap: wrap;
 		gap: var(--gok-space-100) var(--gok-space-400);
 		margin-block-start: var(--gok-space-100);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
 	.closed-note {
 		margin-block-start: var(--gok-space-100);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 </style>

@@ -32,7 +32,7 @@
 						<span class="item-label">
 							{item.label}
 							{#if !collapsed}
-								<gok-tag class="soon" size="s" variant="readonly">Soon</gok-tag>
+								<gok-tag class="soon" size="s" readonly>Soon</gok-tag>
 							{/if}
 						</span>
 					</gok-sidenav-item>
@@ -67,10 +67,7 @@
 
 	.brand {
 		margin: 0;
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-eyebrow-size);
-		font-weight: var(--gok-type-eyebrow-weight);
-		line-height: var(--gok-type-eyebrow-line);
+		font: var(--gok-type-eyebrow);
 		letter-spacing: var(--gok-type-eyebrow-tracking);
 		text-transform: uppercase;
 		color: var(--gok-color-text);
@@ -78,9 +75,8 @@
 
 	.meta {
 		margin: 0;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		color: var(--gok-color-text-muted);
 	}
 </style>

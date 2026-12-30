@@ -88,7 +88,7 @@
 	/* Section rhythm between the dashboard's own blocks, rather than the tighter
 	   head-to-content rhythm the spine gives a section by default. */
 	.dashboard {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* Desktop: main column on tracks 1-8, the activity rail on 9-12 beside it. Explicit

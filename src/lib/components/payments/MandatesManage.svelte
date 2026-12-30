@@ -5,7 +5,7 @@
 	// a status badge) and stacked record-cards on mobile (each column's string `format`),
 	// so nothing clips at 390px. A leading upcoming-collections ledger, and a row drawer
 	// carrying the identity, the collection history, and the two acts that matter. Both
-	// acts are destructive and so forced decisions behind a danger dialog:
+	// acts are destructive and so forced decisions behind a negative dialog:
 	// Cancel a mandate stops every future pull; Dispute a collection flags one pull as
 	// under review. No-blame throughout — a creditor isn't accused, I simply act. Status
 	// travels by the badge/chip's rule + a glyph + the word, never colour alone. rows is
@@ -24,7 +24,7 @@
 
 	// Narrow string unions for the gok-badge / gok-icon attributes we set (the package
 	// doesn't re-export these from the root; we only need the literal values).
-	type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	type BadgeStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 	type IconName = 'check' | 'circle-dot' | 'warning' | 'close';
 
 	let { openId }: { openId?: string } = $props();
@@ -120,9 +120,10 @@
 			const ref = document.createElement('span');
 			ref.textContent = row.reference;
 			ref.style.color = 'var(--gok-color-text-muted)';
+			ref.style.font = 'var(--gok-type-body-small)';
 			ref.style.fontFamily = 'var(--gok-font-family-mono)';
-			ref.style.fontSize = 'var(--gok-type-body-small-size)';
-			ref.style.lineHeight = 'var(--gok-type-body-small-line)';
+			// The table sets its primary column in medium; `font` resets it.
+			ref.style.fontWeight = 'var(--gok-font-weight-medium)';
 			wrap.append(name, ref);
 			return wrap;
 		}
@@ -137,8 +138,8 @@
 			amount.style.color = 'var(--gok-color-text)';
 			const date = tnum(formatDate(c.dateIso));
 			date.style.color = 'var(--gok-color-text-muted)';
-			date.style.fontSize = 'var(--gok-type-body-small-size)';
-			date.style.lineHeight = 'var(--gok-type-body-small-line)';
+			date.style.font = 'var(--gok-type-body-small)';
+			date.style.fontVariantNumeric = 'var(--gok-font-numeric-tabular)';
 			wrap.append(amount, date);
 			return wrap;
 		}
@@ -147,7 +148,7 @@
 		}
 		if (column.key === 'status') {
 			const badge = document.createElement('gok-badge');
-			badge.setAttribute('variant', 'success' satisfies BadgeVariant);
+			badge.setAttribute('status', 'success' satisfies BadgeStatus);
 			badge.setAttribute('size', 's');
 			const icon = document.createElement('gok-icon');
 			icon.setAttribute('name', 'circle-dot');
@@ -203,7 +204,7 @@
 	}
 
 	// ── Cancel a mandate · destructive (stops every future pull), so a forced decision
-	// behind a danger dialog. On confirm the mandate flips to cancelled, the next pull
+	// behind a negative dialog. On confirm the mandate flips to cancelled, the next pull
 	// drops, the row leaves the active table, and the drawer closes. ──
 	let cancelOpen = $state(false);
 
@@ -223,7 +224,7 @@
 
 	// ── Dispute a collection · pick the pull, pick a reason, then confirm. SEPA pulls
 	// are refundable within 8 weeks; the confirm states plainly whether this one still
-	// qualifies. Destructive, so the confirm is the same forced-decision danger dialog. ──
+	// qualifies. Destructive, so the confirm is the same forced-decision negative dialog. ──
 	let disputeCollectionId = $state('');
 	let disputeReason = $state('');
 	let disputeOpen = $state(false);
@@ -501,10 +502,10 @@
 		{/if}
 	</div>
 
-	<!-- Cancel confirm · destructive, so a forced decision: danger tone, no scrim dismiss.
+	<!-- Cancel confirm · destructive, so a forced decision: negative tone, no scrim dismiss.
 	     Nested inside the drawer so it shares the drawer's top layer and stays clickable. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Cancel the {selected?.creditorName ?? ''} mandate?"
 		no-dismiss
@@ -521,10 +522,10 @@
 		</div>
 	</gok-dialog>
 
-	<!-- Dispute confirm · destructive, same forced-decision danger dialog; states the window.
+	<!-- Dispute confirm · destructive, same forced-decision negative dialog; states the window.
 	     Nested inside the drawer so it shares the drawer's top layer and stays clickable. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Dispute this collection?"
 		no-dismiss
@@ -557,7 +558,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -578,9 +579,7 @@
 
 	.head-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -610,17 +609,14 @@
 
 	.upcoming-total {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.upcoming-total-sub {
-		font-weight: var(--gok-font-weight-regular);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -648,17 +644,13 @@
 	.ledger-name {
 		flex: 1 1 auto;
 		min-inline-size: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.ledger-date {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -666,17 +658,13 @@
 		flex: none;
 		min-inline-size: 6rem;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.upcoming-empty {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -710,9 +698,7 @@
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
 		max-inline-size: var(--measure-form);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -762,18 +748,14 @@
 
 	.meta-row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.meta-row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -799,16 +781,12 @@
 	}
 
 	.upcoming-line-date {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.upcoming-line-amount {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -837,25 +815,19 @@
 	.history-date {
 		flex: none;
 		min-inline-size: 7rem;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.history-amount {
 		flex: 1 1 auto;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.quiet {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -869,7 +841,7 @@
 		padding: var(--gok-space-300);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-m);
-		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.choice:hover {
@@ -880,6 +852,11 @@
 		border-color: var(--gok-color-text);
 	}
 
+	/* The radio centres its circle on this font's line: match the label's first line. */
+	.choice::part(control) {
+		font: var(--gok-type-body-regular);
+	}
+
 	.choice-label {
 		display: flex;
 		flex-wrap: wrap;
@@ -888,32 +865,25 @@
 	}
 
 	.choice-amount {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.choice-date {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.choice-status {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		color: var(--gok-color-text-muted);
 	}
 
 	.choice-reason {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -923,9 +893,7 @@
 
 	.under-review {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -941,9 +909,7 @@
 	/* --- Confirm dialogs --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -954,9 +920,7 @@
 	.confirm-window {
 		margin: 0;
 		margin-block-start: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -979,13 +943,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-confirm:hover {

@@ -5,7 +5,7 @@
 	// heading tell them apart), then a ledger of the policy's terms, my documents
 	// (deferred to the D-series vault, so each is a disabled "Soon"), the payment
 	// schedule, and the two commitments. Renew is reversible (a tap + toast); cancel
-	// is irreversible, so it ends on a forced-decision danger dialog with no dismiss.
+	// is irreversible, so it ends on a forced-decision negative dialog with no dismiss.
 	// On confirm the status tag flips to Cancelled and the actions retire — no blame.
 	import { page } from '$app/state';
 	import { insurance } from '$lib/state/insurance.svelte';
@@ -352,7 +352,7 @@
 			</StickyActionBar>
 		{:else if policy.status === 'cancelled'}
 			<gok-alert status="neutral" open>
-				<span slot="title">This policy is cancelled</span>
+				<span slot="heading">This policy is cancelled</span>
 				Cover has ended. To get cover again, start a new quote from the insurance page.
 			</gok-alert>
 		{/if}
@@ -361,7 +361,7 @@
 	<!-- Cancel — a forced decision: irreversible, so no scrim/Escape dismissal closes
 	     it, and the copy is plain and no-blame. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading={`Cancel my ${product.name} policy?`}
 		no-dismiss
@@ -384,7 +384,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -399,9 +399,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -438,9 +436,7 @@
 
 	.head-insured {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -459,18 +455,14 @@
 
 	.head-premium {
 		margin: 0;
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 	}
 
 	.head-cadence {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
-		font-weight: var(--gok-font-weight-regular);
+		font: var(--gok-type-body-small);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -566,16 +558,12 @@
 	}
 
 	.cover-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.cover-detail {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -596,17 +584,13 @@
 
 	.ledger-key {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.ledger-val {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		text-align: end;
 		color: var(--gok-color-text);
 	}
@@ -632,9 +616,7 @@
 	}
 
 	.doc-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -646,9 +628,7 @@
 
 	.docs-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -689,43 +669,33 @@
 	}
 
 	.claim-ref {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium, var(--gok-font-weight-semibold));
 		color: var(--gok-color-text);
 	}
 
 	.claim-sub {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.claims-empty-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* ── Payment schedule ── */
 	.schedule {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	/* ── Cancel dialog ── */
 	.cancel-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

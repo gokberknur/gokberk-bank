@@ -593,7 +593,7 @@
 <style>
 	/* Section rhythm between the page's own blocks; the tracks come from the spine. */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Summary header ── */
@@ -628,9 +628,8 @@
 	}
 
 	.delta-label {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--gok-color-text-muted);
@@ -640,9 +639,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -661,15 +658,14 @@
 	}
 
 	.delta-pct {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
+		font-weight: var(--gok-font-weight-semibold);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 	}
 
 	.head-caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -732,9 +728,7 @@
 	}
 
 	.legend-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -745,17 +739,16 @@
 	}
 
 	.legend-value {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 	}
 
 	.legend-weight {
 		min-inline-size: 4rem;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		text-align: end;
 		color: var(--gok-color-text-muted);
 	}
@@ -769,9 +762,7 @@
 	.grid {
 		inline-size: 100%;
 		border-collapse: collapse;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.grid th,
@@ -806,13 +797,11 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font: inherit;
+		font: var(--gok-type-caption);
+		font-family: var(--gok-font-family-mono);
 		color: inherit;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		cursor: pointer;
 	}
 
@@ -868,8 +857,8 @@
 	}
 
 	.sym-name {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
+		font-weight: bold;
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -915,9 +904,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -950,9 +937,7 @@
 
 	.compare-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -988,16 +973,13 @@
 
 	.chart-legend-label {
 		flex: 1 1 auto;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
 	.chart-legend-value {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -1031,8 +1013,8 @@
 		border-radius: var(--gok-radius-pill);
 		background: none;
 		color: var(--gok-color-text-muted);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
 		line-height: 1;
 		cursor: pointer;
 	}

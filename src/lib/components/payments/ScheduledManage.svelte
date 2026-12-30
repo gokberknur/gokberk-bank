@@ -5,7 +5,7 @@
 	// (each column's string `format`), so nothing clips at 390px. A row drawer carries
 	// the detail and the two controls that matter: Pause and Cancel. Pause is
 	// *reversible* — a gok-switch, optimistic + a toast, no dialog; Cancel is *final*,
-	// so it's gated behind a forced-decision danger dialog. Status travels by the
+	// so it's gated behind a forced-decision negative dialog. Status travels by the
 	// badge's rule + a glyph + the word, never colour alone. rows is spread fresh each
 	// revision so a pause/cancel re-renders.
 	//
@@ -21,7 +21,7 @@
 
 	// Narrow string unions for the gok-badge / gok-icon attributes we set (the package
 	// doesn't re-export these from the root; we only need the literal values).
-	type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	type BadgeStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 	type IconName = 'circle-dot' | 'minus' | 'check' | 'close';
 
 	let { openId }: { openId?: string } = $props();
@@ -45,11 +45,11 @@
 
 	// Status by rule + glyph + word: the badge edge-rule maps to a status role, a
 	// glyph reinforces it, the label carries the meaning. Never colour alone.
-	const STATUS_META: Record<EffectiveStatus, { label: string; variant: BadgeVariant; icon: IconName }> = {
-		scheduled: { label: 'Scheduled', variant: 'info', icon: 'circle-dot' },
-		paused: { label: 'Paused', variant: 'neutral', icon: 'minus' },
-		completed: { label: 'Completed', variant: 'success', icon: 'check' },
-		cancelled: { label: 'Cancelled', variant: 'neutral', icon: 'close' }
+	const STATUS_META: Record<EffectiveStatus, { label: string; status: BadgeStatus; icon: IconName }> = {
+		scheduled: { label: 'Scheduled', status: 'info', icon: 'circle-dot' },
+		paused: { label: 'Paused', status: 'neutral', icon: 'minus' },
+		completed: { label: 'Completed', status: 'success', icon: 'check' },
+		cancelled: { label: 'Cancelled', status: 'neutral', icon: 'close' }
 	};
 
 	/** The Next-run cell: "Paused" while held, a dash when nothing's left, else the date. */
@@ -119,15 +119,16 @@
 			const ref = document.createElement('span');
 			ref.textContent = row.reference;
 			ref.style.color = 'var(--gok-color-text-muted)';
-			ref.style.fontSize = 'var(--gok-type-body-small-size)';
-			ref.style.lineHeight = 'var(--gok-type-body-small-line)';
+			ref.style.font = 'var(--gok-type-body-small)';
+			// The table sets its primary column in medium; `font` resets it.
+			ref.style.fontWeight = 'var(--gok-font-weight-medium)';
 			wrap.append(name, ref);
 			return wrap;
 		}
 		if (column.key === 'status') {
 			const meta = STATUS_META[schedule.statusOf(row)];
 			const badge = document.createElement('gok-badge');
-			badge.setAttribute('variant', meta.variant);
+			badge.setAttribute('status', meta.status);
 			badge.setAttribute('size', 's');
 			const icon = document.createElement('gok-icon');
 			icon.setAttribute('name', meta.icon);
@@ -188,7 +189,7 @@
 		else schedule.resume(selected.id);
 	}
 
-	// ── Cancel · final. Gated behind a forced-decision danger dialog; on confirm the
+	// ── Cancel · final. Gated behind a forced-decision negative dialog; on confirm the
 	// item is cancelled and the drawer closes, so the row leaves the active table. ──
 	function askCancel() {
 		confirmOpen = true;
@@ -265,7 +266,7 @@
 				<p class="detail-amount gok-tabular-nums">
 					{formatMoney(selected.amountMinor, selected.currency)}
 				</p>
-				<gok-badge variant={STATUS_META[selectedStatus].variant} size="s">
+				<gok-badge status={STATUS_META[selectedStatus].status} size="s">
 					<span class="badge-inner">
 						<gok-icon name={STATUS_META[selectedStatus].icon} size="s" aria-hidden="true"></gok-icon>
 						{STATUS_META[selectedStatus].label}
@@ -334,10 +335,10 @@
 		{/if}
 	</div>
 
-	<!-- Cancel confirm · final, so it's a forced decision: danger tone, no scrim dismiss.
+	<!-- Cancel confirm · final, so it's a forced decision: negative tone, no scrim dismiss.
 	     Nested inside the drawer so it shares the drawer's top layer and stays clickable. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Cancel this payment?"
 		no-dismiss
@@ -357,7 +358,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -386,9 +387,7 @@
 
 	.head-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -420,9 +419,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -446,9 +443,7 @@
 
 	.detail-amount {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		color: var(--gok-color-text);
 	}
 
@@ -480,18 +475,14 @@
 
 	.meta-row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.meta-row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -517,17 +508,13 @@
 	}
 
 	.runs-item {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.runs-paused {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -542,9 +529,7 @@
 
 	.pause-hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -559,9 +544,7 @@
 	/* --- Cancel confirm --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -588,13 +571,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-confirm:hover {

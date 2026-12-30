@@ -22,7 +22,7 @@
 
 <div class="wiz-progress">
 	<p class="gok-eyebrow wiz-eyebrow">Step {step} of {total}</p>
-	<gok-progress format="fraction" {label} {@attach setProps({ value: step, max: total })}></gok-progress>
+	<gok-progress format="fraction" show-value {label} {@attach setProps({ value: step, max: total })}></gok-progress>
 </div>
 
 <style>

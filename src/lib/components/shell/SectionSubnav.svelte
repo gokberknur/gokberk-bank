@@ -224,13 +224,11 @@
 		padding-inline: var(--gok-space-300);
 		border-block-end: var(--gok-border-width-strong) solid transparent;
 		margin-block-end: calc(-1 * var(--gok-border-width-hairline));
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 		text-decoration: none;
 		white-space: nowrap;
-		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	a.subnav-link:hover {
@@ -266,9 +264,8 @@
 		padding-inline: var(--gok-space-100);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-pill);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		color: var(--gok-color-text-muted);
 	}
 </style>

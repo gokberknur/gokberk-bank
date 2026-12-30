@@ -22,9 +22,7 @@
 		gap: var(--gok-space-100);
 		align-self: flex-start;
 		margin-block-end: var(--gok-space-300);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 		text-decoration: none;
 		white-space: nowrap;
