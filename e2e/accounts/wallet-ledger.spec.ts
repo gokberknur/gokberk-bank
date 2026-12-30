@@ -7,15 +7,11 @@ import { toMinorUnits } from '../support/money';
  * Locks the read-surface happy paths (overview total reconciles, wallet detail
  * header/IBAN/grid render, search → filtered-empty).
  *
- * ACC-Q-01 turned out to be a false positive: the detail drawer IS reachable — the
- * original controlled-selection wiring opens AND reopens it correctly under a real
- * click on the row's gok-checkbox host. The assessment's "unreachable" verdict came
- * from synthetic/CDP clicks that don't trigger the custom checkbox; the active test
- * below proves real-click reachability and guards it. (The genuine residual is a DS
- * gap — no full-row click and the select control is tabindex=-1, so no keyboard
- * activation — tracked in docs/dogfooding/findings.md #12, not a ship blocker.)
+ * ACC-Q-01 turned out to be a false positive: the transaction detail IS reachable. The
+ * desktop ledger is a gok-table without a selection column; a click on a row opens the
+ * detail dialog, and the test below guards that it opens AND reopens.
  *
- * ACC-Q-02 (S2, the incoherent running-balance column) remains `test.fixme`.
+ * ACC-Q-02 (S2, the incoherent running-balance column) is fixed and guarded below.
  */
 
 test('/accounts lists every wallet and the home-currency total reconciles', async ({ page }) => {
@@ -49,10 +45,9 @@ test('wallet detail renders header, copyable IBAN/BIC and the ledger grid', asyn
 	await expect(page.getByRole('heading', { level: 1, name: 'Main' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Copy IBAN' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Copy BIC' })).toBeVisible();
-	// The ledger renders as clickable record-rows (RecordList alwaysRows) — not a gok-table
-	// grid — so assert the caption heading + a known row's full-row button.
+	// The ledger is a gok-table on desktop: assert the caption heading + a known row.
 	await expect(page.getByRole('heading', { name: 'Transactions' })).toBeVisible();
-	await expect(page.getByRole('button', { name: /Acme GmbH — salary/ })).toBeVisible();
+	await expect(page.getByRole('row', { name: /Acme GmbH — salary/ })).toBeVisible();
 });
 
 test('ledger search narrows to the distinct filtered-empty state', async ({ page }) => {
@@ -76,23 +71,22 @@ test('a brand-new wallet shows the zero-data empty state (distinct from filtered
 	await expect(page.getByText('No transactions yet')).toBeVisible();
 });
 
-// ACC-Q-01 — activating a transaction row must open the detail drawer (A05), and the same row
-// must reopen after the drawer closes. The ledger now renders full-row buttons (RecordList
-// alwaysRows), so a plain click anywhere on the row activates it — click AND keyboard both work,
-// resolving the old DS gap (gok-table had no full-row click / row-activate — dogfooding #12).
+// ACC-Q-01 — activating a transaction row must open the detail dialog (A05), and the same row
+// must reopen after the dialog closes. A click anywhere on a gok-table row fires its
+// row-activate event, which opens the dialog (RecordList).
 test('ACC-Q-01: activating a transaction row opens (and reopens) the detail drawer', async ({
 	page
 }) => {
 	await gotoApp(page, '/accounts/eur-main');
-	// The whole row is a button; its accessible name carries the description.
-	const row = page.getByRole('button', { name: /Acme GmbH — salary/ });
+	// The table row's accessible name carries the description.
+	const row = page.getByRole('row', { name: /Acme GmbH — salary/ });
 
 	await row.click();
-	// The drawer surfaces the ledger detail (reference, etc.).
+	// The dialog surfaces the ledger detail (reference, etc.).
 	await expect(page.getByText(/Reference/)).toBeVisible();
 	await expect(page.getByText(/REF-/)).toBeVisible();
 
-	// Reopen contract: close the drawer, then activate the same row again.
+	// Reopen contract: close the dialog, then activate the same row again.
 	await page.keyboard.press('Escape');
 	await expect(page.getByText(/REF-/)).toBeHidden();
 	await row.click();
@@ -117,18 +111,15 @@ test('ACC-Q-02: the settled running balance reconciles row-to-row in the default
 }) => {
 	await gotoApp(page, '/accounts/eur-main');
 
-	// Each row is a button whose accessible name lists every column, e.g.
-	// "Date 18 Jun, Description Acme GmbH — salary, Category Income, Type SEPA,
-	//  Status Settled, Amount +€3,294.12, Balance €7,000.00".
-	const rows = page.getByRole('button', { name: /Status (Settled|Pending)/ });
+	// Each table row holds one cell per column, in this order:
+	// Date, Description, Category, Type, Status, Amount, Balance.
+	const rows = page.getByRole('row', { name: / (Settled|Pending) / });
+	await expect(rows.first()).toBeVisible(); // count() does not wait for the table
 	const rowCount = await rows.count();
 	const data: { status: string; amountMinor: number | null; balanceMinor: number | null }[] = [];
 	for (let i = 0; i < rowCount; i++) {
-		const label = (await rows.nth(i).getAttribute('aria-label')) ?? '';
-		// Amount can contain a thousands comma, so bound it by the ", Balance" delimiter.
-		const m = /Status (\w+), Amount (.+?), Balance (.+)$/.exec(label);
-		if (!m) continue;
-		const [, status, amountText, balanceText] = m;
+		const cells = (await rows.nth(i).getByRole('gridcell').allTextContents()).map((t) => t.trim());
+		const [status, amountText, balanceText] = cells.slice(4);
 		data.push({
 			status,
 			amountMinor: parseSignedMinor(amountText),
@@ -137,6 +128,7 @@ test('ACC-Q-02: the settled running balance reconciles row-to-row in the default
 	}
 
 	// A pending row hasn't posted — it must show no running balance.
+	expect(data.filter((r) => r.status === 'Pending').length).toBeGreaterThan(0);
 	for (const r of data) {
 		if (r.status === 'Pending') expect(r.balanceMinor).toBeNull();
 	}
