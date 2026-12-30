@@ -161,14 +161,13 @@
 				aria-label="Instruments to add"
 			>
 				{#each filtered as inst, i (inst.symbol)}
-					{@const picked = isSelected(inst.symbol)}
+					{const picked = $derived(isSelected(inst.symbol))}
 					<!-- Keyboard lives on the combobox input (aria-activedescendant + Enter);
 					     the click is a mouse-only convenience, so no per-option key handler. -->
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<li
 						id="wl-opt-{inst.symbol}"
-						class="option"
-						class:is-active={i === activeIndex}
+						class={['option', { 'is-active': i === activeIndex }]}
 						role="option"
 						aria-selected={picked}
 						onclick={() => {

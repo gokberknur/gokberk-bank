@@ -39,9 +39,9 @@
 				<tr>
 					<th scope="col" class="corner">Limit</th>
 					{#each TIERS as tier (tier.id)}
-						{@const isCurrent = tier.id === session.tier}
-						<th scope="col" class="tier-col" class:is-current={isCurrent} aria-current={isCurrent ? 'true' : undefined}>
-							<span class="tier-rule" class:is-current={isCurrent} aria-hidden="true"></span>
+						{const isCurrent = $derived(tier.id === session.tier)}
+						<th scope="col" class={['tier-col', { 'is-current': isCurrent }]} aria-current={isCurrent ? 'true' : undefined}>
+							<span class={['tier-rule', { 'is-current': isCurrent }]} aria-hidden="true"></span>
 							<span class="tier-name">{tier.name}</span>
 							{#if isCurrent}
 								<span class="tier-mark">Current</span>
@@ -55,7 +55,7 @@
 					<tr>
 						<th scope="row" class="row-head">{label}</th>
 						{#each TIERS as tier, i (tier.id)}
-							<td class="cell gok-tabular-nums" class:is-current={tier.id === session.tier}>
+							<td class={['cell gok-tabular-nums', { 'is-current': tier.id === session.tier }]}>
 								{valueFor(i, label)}
 							</td>
 						{/each}

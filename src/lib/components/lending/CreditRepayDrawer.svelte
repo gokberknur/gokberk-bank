@@ -264,7 +264,7 @@
 						<dd class="gok-tabular-nums">{eur(impact.residualMinor)}</dd>
 					</div>
 				</dl>
-				<p class="impact" class:is-clear={impact.clearsStatement}>
+				<p class={['impact', { 'is-clear': impact.clearsStatement }]}>
 					{#if impact.clearsStatement}
 						This clears my statement — no interest.
 					{:else}

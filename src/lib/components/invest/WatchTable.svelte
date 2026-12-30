@@ -124,7 +124,7 @@
 		</thead>
 		<tbody>
 			{#each sortedRows as row (row.symbol)}
-				{@const dir = row.change.dir}
+				{const dir = $derived(row.change.dir)}
 				<!-- No role/tabindex/onkeydown here: the nested .sym-link is the keyboard-equivalent
 				     path (WCAG 2.1.1) — adding tabindex/role="button" would nest a second interactive
 				     element and confuse screen readers. -->

@@ -141,8 +141,7 @@
 			>
 				{#each WALLET_OPTIONS as option (option.wallet)}
 					<gok-radio
-						class="wallet"
-						class:is-selected={option.wallet === selected}
+						class={['wallet', { 'is-selected': option.wallet === selected }]}
 						value={option.wallet}
 						{@attach setProps({
 							disabled: !isSelectable(option.wallet, option.availableOnDevice),

@@ -214,13 +214,11 @@
 		<nav class="rail" aria-label="Progress">
 			<ol class="rail-list">
 				{#each wizard.steps as step, i (step.id)}
-					{@const isCurrent = i === wizard.currentIndex}
-					{@const isDone = wizard.visited[i] === true && i < wizard.currentIndex}
+					{const isCurrent = $derived(i === wizard.currentIndex)}
+					{const isDone = $derived(wizard.visited[i] === true && i < wizard.currentIndex)}
 					<li class="rail-item">
 						<span
-							class="step"
-							class:is-current={isCurrent}
-							class:is-done={isDone}
+							class={['step', { 'is-current': isCurrent, 'is-done': isDone }]}
 							aria-current={isCurrent ? 'step' : undefined}
 						>
 							<span class="step-title">{step.title}</span>

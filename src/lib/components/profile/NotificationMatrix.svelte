@@ -33,7 +33,7 @@
 	</thead>
 	<tbody>
 		{#each NOTIF_EVENTS as event (event.id)}
-			{@const mandatory = isMandatory(event.id)}
+			{const mandatory = $derived(isMandatory(event.id))}
 			<tr>
 				<th scope="row" class="row-head">
 					<span class="row-label">{event.label}</span>

@@ -478,7 +478,7 @@
 						{:else}
 							<ul class="runs" aria-label="Projected runs">
 								{#each projectionRuns as run (run.dateIso)}
-									<li class="run" class:is-overdraw={run.overdraw}>
+									<li class={['run', { 'is-overdraw': run.overdraw }]}>
 										<div class="run-date">
 											<span class="run-day gok-tabular-nums">{formatDate(run.dateIso)}</span>
 											{#if run.shifted}

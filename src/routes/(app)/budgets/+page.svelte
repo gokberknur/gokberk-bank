@@ -90,8 +90,8 @@
 			<span class="visually-hidden">New this month — </span>New
 		</span>
 	{:else}
-		{@const up = deltaMinor > 0}
-		{@const sign = deltaMinor === 0 ? 'flat' : up ? 'neg' : 'pos'}
+		{const up = $derived(deltaMinor > 0)}
+		{const sign = $derived(deltaMinor === 0 ? 'flat' : up ? 'neg' : 'pos')}
 		<span class="delta gok-tabular-nums" data-sign={sign}>
 			<span class="delta-icon" aria-hidden="true">{deltaMinor === 0 ? '—' : up ? '▲' : '▼'}</span>
 			<span class="visually-hidden">{deltaMinor === 0 ? 'no change' : up ? 'up' : 'down'}</span>
@@ -159,7 +159,7 @@
 				</div>
 				<ul class="legend cell-half">
 					{#each spend as row (row.category)}
-						{@const share = total !== 0 ? row.amountMinor / total : 0}
+						{const share = $derived(total !== 0 ? row.amountMinor / total : 0)}
 						<li class="legend-row">
 							<span class="legend-name">{row.label}</span>
 							<span class="legend-figures gok-tabular-nums">
@@ -201,21 +201,22 @@
 			{:else}
 				<ul class="budget-list">
 					{#each list as budget (budget.category)}
-						{@const p = budgets.progress(budget.category)}
-						{@const frac = Math.min(1, Math.max(0, p.fraction))}
-						{@const label = CATEGORY_LABELS[budget.category]}
+						{const p = $derived(budgets.progress(budget.category))}
+						{const frac = $derived(Math.min(1, Math.max(0, p.fraction)))}
+						{const label = $derived(CATEGORY_LABELS[budget.category])}
 						<!-- Fill by state: under keeps the default accent; near = caution, over =
 						     error. Reinforces the icon+tag flag above (never colour-alone). -->
-						{@const fillColor =
+						{const fillColor = $derived(
 							p.state === 'over'
 								? 'var(--gok-color-status-error)'
 								: p.state === 'near'
 									? 'var(--gok-color-status-warning)'
-									: null}
+									: null
+						)}
 						<!-- A flagged bar reads near-full but must NOT hit the DS "complete" state
 						     (value ≥ max swaps the fill to success-green + a check) — hitting a
 						     budget cap is not a win. Hold it just under max to suppress that. -->
-						{@const barValue = p.state === 'under' ? frac : Math.min(frac, 0.999)}
+						{const barValue = $derived(p.state === 'under' ? frac : Math.min(frac, 0.999))}
 						<li class="budget-row">
 							<div class="budget-head">
 								<span class="budget-label">{label}</span>

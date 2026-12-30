@@ -209,7 +209,7 @@
 
 			<ul class="ticket-list">
 				{#each allDisputes as d (d.id)}
-					{@const charge = getTransactionById(d.transactionId)}
+					{const charge = $derived(getTransactionById(d.transactionId))}
 					<li class="ticket">
 						<a class="ticket-link" href={`/support/disputes/${d.id}`}>
 							<span class="ticket-main">

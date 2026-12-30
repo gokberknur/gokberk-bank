@@ -38,7 +38,7 @@
 	}
 </script>
 
-<gok-card interactive class="offer" class:is-featured={offer.featured}>
+<gok-card interactive class={['offer', { 'is-featured': offer.featured }]}>
 	<a class="stretched" href={`/rewards/${offer.id}`} aria-label={`${offer.merchant} offer details`}
 	></a>
 

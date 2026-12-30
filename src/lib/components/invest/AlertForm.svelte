@@ -100,7 +100,7 @@
 	</div>
 
 	<!-- Reserved line: the blocking guard reason, else the calm already-past note, else nothing. -->
-	<p class="status-line" class:is-guard={!!guardMsg} aria-live="polite">
+	<p class={['status-line', { 'is-guard': !!guardMsg }]} aria-live="polite">
 		{guardMsg ?? note ?? ''}
 	</p>
 

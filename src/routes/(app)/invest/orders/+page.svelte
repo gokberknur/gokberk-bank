@@ -311,8 +311,8 @@
 	{@attach on('gok-cancel', closeDrawer)}
 >
 	{#if selectedOrder}
-		{@const o = selectedOrder}
-		{@const priced = o.kind === 'limit' || o.kind === 'stop'}
+		{const o = $derived(selectedOrder)}
+		{const priced = $derived(o.kind === 'limit' || o.kind === 'stop')}
 
 		{#if modifyMode}
 			<!-- Modify · amend the resting price and/or quantity, then re-validate. -->

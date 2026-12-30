@@ -599,7 +599,7 @@
 							</div>
 							<ul class="related">
 								{#each related as r (r.symbol)}
-									{@const rBps = dayChangeBps(r)}
+									{const rBps = $derived(dayChangeBps(r))}
 									<li class="related-row">
 										<a class="related-link" href="/invest/instrument/{r.symbol}">
 											<span class="related-id">

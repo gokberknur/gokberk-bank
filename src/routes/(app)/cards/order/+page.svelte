@@ -218,8 +218,7 @@
 					>
 						{#each CARD_TYPES as option (option.type)}
 							<gok-radio
-								class="choice"
-								class:is-selected={option.type === type}
+								class={['choice', { 'is-selected': option.type === type }]}
 								value={option.type}
 							>
 								<span class="choice-label">
@@ -252,8 +251,7 @@
 					>
 						{#each CARD_DESIGNS as option (option.design)}
 							<gok-radio
-								class="choice"
-								class:is-selected={option.design === design}
+								class={['choice', { 'is-selected': option.design === design }]}
 								value={option.design}
 							>
 								<span class="choice-label">

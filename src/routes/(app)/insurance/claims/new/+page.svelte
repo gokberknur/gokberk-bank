@@ -135,8 +135,7 @@
 					>
 						{#each activePolicies as policy (policy.id)}
 							<gok-radio
-								class="policy"
-								class:is-selected={policy.id === claims.wizard.data.policyId}
+								class={['policy', { 'is-selected': policy.id === claims.wizard.data.policyId }]}
 								value={policy.id}
 							>
 								<span class="policy-label">

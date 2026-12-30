@@ -250,7 +250,7 @@
 
 			<ul class="chips" aria-label="People in this split">
 				{#each people as person (person.key)}
-					<li class="chip" class:is-self={person.isSelf}>
+					<li class={['chip', { 'is-self': person.isSelf }]}>
 						<span class="chip-name">{person.isSelf ? 'Me' : person.name}</span>
 						{#if person.isSelf}
 							<span class="chip-note">my share isn't requested</span>
@@ -299,8 +299,7 @@
 							<!-- svelte-ignore a11y_click_events_have_key_events -->
 							<li
 								id="split-opt-{payee.id}"
-								class="option"
-								class:is-active={i === activeIndex}
+								class={['option', { 'is-active': i === activeIndex }]}
 								role="option"
 								aria-selected={i === activeIndex}
 								onclick={() => addPayee(payee.id, payee.name)}
@@ -387,7 +386,7 @@
 			</ul>
 
 			{#if method === 'percent'}
-				<p class="pct-total gok-tabular-nums" class:is-balanced={percentTotalValue === 100}>
+				<p class={['pct-total gok-tabular-nums', { 'is-balanced': percentTotalValue === 100 }]}>
 					<gok-icon
 						name={percentTotalValue === 100 ? 'square-check' : 'circle-dot'}
 						size="s"
@@ -399,9 +398,7 @@
 
 			<!-- Reserved remainder line — always one row, polite, status by rule+icon+text. -->
 			<p
-				class="remainder gok-tabular-nums"
-				class:is-balanced={balanced}
-				class:is-off={!balanced}
+				class={['remainder gok-tabular-nums', { 'is-balanced': balanced, 'is-off': !balanced }]}
 				aria-live="polite"
 			>
 				<gok-icon

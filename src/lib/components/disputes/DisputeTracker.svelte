@@ -135,8 +135,8 @@
 	{:else}
 		<ol class="stepper" aria-label="Dispute stages">
 			{#each DISPUTE_STAGES as label, i (label)}
-				{@const position = i + 1}
-				{@const marker = markerFor(position)}
+				{const position = $derived(i + 1)}
+				{const marker = $derived(markerFor(position))}
 				<li class="step" data-marker={marker}>
 					<span class="node" aria-hidden="true">
 						{#if marker === 'done'}

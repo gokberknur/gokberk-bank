@@ -272,7 +272,7 @@
 	{@attach on('gok-cancel', closeDrawer)}
 >
 	{#if selectedFund}
-		{@const fund = selectedFund}
+		{const fund = $derived(selectedFund)}
 		<div class="sheet">
 			<div class="sheet-id">
 				<span class="sheet-ticker">{fund.ticker}</span>

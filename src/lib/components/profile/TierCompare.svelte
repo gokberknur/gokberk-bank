@@ -29,11 +29,11 @@
 
 <ul class="grid" aria-label="Compare my plan">
 	{#each TIERS as plan (plan.id)}
-		{@const isCurrent = plan.id === current}
+		{const isCurrent = $derived(plan.id === current)}
 		<li class="cell">
-			<gok-card class="plan" class:is-current={isCurrent}>
+			<gok-card class={['plan', { 'is-current': isCurrent }]}>
 				<!-- The single accent mark: an accent top-rule on the current plan. -->
-				<div class="rule" class:is-current={isCurrent} aria-hidden="true"></div>
+				<div class={['rule', { 'is-current': isCurrent }]} aria-hidden="true"></div>
 
 				<div class="plan-head">
 					<div class="name-row">
@@ -49,7 +49,7 @@
 
 				<ul class="perks">
 					{#each plan.perks as perk (perk)}
-						<li class="perk" class:is-standout={perk.startsWith('No-markup FX')}>
+						<li class={['perk', { 'is-standout': perk.startsWith('No-markup FX') }]}>
 							<span class="perk-mark" aria-hidden="true">
 								<svg viewBox="0 0 16 16" width="13" height="13" fill="none">
 									<path

@@ -68,14 +68,12 @@
 	<nav class="rail" aria-label="Progress">
 		<ol class="rail-list">
 			{#each wizard.steps as step, i (step.id)}
-				{@const isCurrent = i === wizard.currentIndex}
-				{@const isDone = wizard.visited[i] === true && i < wizard.currentIndex}
+				{const isCurrent = $derived(i === wizard.currentIndex)}
+				{const isDone = $derived(wizard.visited[i] === true && i < wizard.currentIndex)}
 				<li class="rail-item">
 					<button
 						type="button"
-						class="step"
-						class:is-current={isCurrent}
-						class:is-done={isDone}
+						class={['step', { 'is-current': isCurrent, 'is-done': isDone }]}
 						aria-current={isCurrent ? 'step' : undefined}
 						disabled={!reachable(i)}
 						onclick={() => wizard.goTo(i)}

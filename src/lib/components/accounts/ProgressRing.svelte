@@ -41,8 +41,7 @@
 </script>
 
 <div
-	class="ring"
-	class:large
+	class={['ring', { large }]}
 	role="progressbar"
 	aria-valuemin={openEnded ? undefined : 0}
 	aria-valuemax={openEnded ? undefined : 100}
@@ -52,8 +51,7 @@
 	<svg class="svg" viewBox="0 0 120 120" aria-hidden="true">
 		<!-- Track: hairline, in the border role. Dashed when open-ended. -->
 		<circle
-			class="track"
-			class:dashed={openEnded}
+			class={['track', { dashed: openEnded }]}
 			cx="60"
 			cy="60"
 			r={R}

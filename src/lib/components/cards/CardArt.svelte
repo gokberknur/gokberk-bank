@@ -50,7 +50,7 @@
 	<div class="face">
 		<div class="row top">
 			<span class="wordmark">gök</span>
-			<span class="network" class:network-mc={card.network === 'mastercard'}>{networkMark}</span>
+			<span class={['network', { 'network-mc': card.network === 'mastercard' }]}>{networkMark}</span>
 		</div>
 
 		<div class="mid">

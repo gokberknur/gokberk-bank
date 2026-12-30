@@ -93,7 +93,7 @@
 		<section class="thread" aria-label="Conversation">
 			<ol class="thread-list">
 				{#each ticket.messages as message (message.id)}
-					<li class="msg" class:msg-me={message.from === 'me'}>
+					<li class={['msg', { 'msg-me': message.from === 'me' }]}>
 						<div class="bubble">
 							<div class="bubble-head">
 								<span class="bubble-author">

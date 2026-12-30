@@ -221,8 +221,7 @@
 					>
 						{#each disputable as charge (charge.id)}
 							<gok-radio
-								class="charge"
-								class:is-selected={charge.id === disputes.wizard.data.transactionId}
+								class={['charge', { 'is-selected': charge.id === disputes.wizard.data.transactionId }]}
 								value={charge.id}
 							>
 								<span class="charge-label">
@@ -257,8 +256,7 @@
 				>
 					{#each REASONS as reason (reason)}
 						<gok-radio
-							class="reason"
-							class:is-selected={reason === disputes.wizard.data.reason}
+							class={['reason', { 'is-selected': reason === disputes.wizard.data.reason }]}
 							value={reason}
 						>
 							<span class="reason-label">

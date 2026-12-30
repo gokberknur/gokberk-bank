@@ -22,13 +22,12 @@
 <form class="step" aria-label="My plan" onsubmit={(e) => e.preventDefault()}>
 	<ul class="grid" role="group" aria-label="Choose my plan">
 		{#each ACCOUNT_PLANS as plan (plan.id)}
-			{@const isSelected = selected === plan.id}
+			{const isSelected = $derived(selected === plan.id)}
 			<li>
 				<gok-card variant="outlined" class="plan-card">
 					<button
 						type="button"
-						class="plan-button"
-						class:is-selected={isSelected}
+						class={['plan-button', { 'is-selected': isSelected }]}
 						aria-pressed={isSelected}
 						onclick={() => pick(plan.id)}
 					>

@@ -178,7 +178,7 @@
 <!-- A delta line for the summary header: rule + ▲/▼ icon + signed amount + percent,
      with the status role on the number only (never colour alone). -->
 {#snippet deltaLine(label: string, amountMinor: number, ratio: number)}
-	{@const sign = signOf(amountMinor)}
+	{const sign = $derived(signOf(amountMinor))}
 	<p class="delta-line">
 		<span class="delta-label">{label}</span>
 		<span class="delta-value gok-tabular-nums" data-sign={sign}>
@@ -206,7 +206,7 @@
 <!-- A percent return figure carried by rule + ▲/▼ + sign, with the status role on the
      number only. Reuses .delta-value so the return pair reads like the header deltas. -->
 {#snippet returnFigure(ratio: number)}
-	{@const sign = signOf(ratio)}
+	{const sign = $derived(signOf(ratio))}
 	<span class="delta-value gok-tabular-nums" data-sign={sign}>
 		<span class="delta-icon" aria-hidden="true"
 			>{sign === 'pos' ? '▲' : sign === 'neg' ? '▼' : '—'}</span
@@ -404,7 +404,7 @@
 				</div>
 				<ul class="legend cell-half">
 					{#each allocation as slice (slice.name)}
-						{@const weight = allocTotal !== 0 ? slice.value / allocTotal : 0}
+						{const weight = $derived(allocTotal !== 0 ? slice.value / allocTotal : 0)}
 						<li class="legend-row">
 							<span class="legend-name">{slice.name}</span>
 							<span class="legend-figures gok-tabular-nums">
@@ -484,9 +484,9 @@
 					</thead>
 					<tbody>
 						{#each sortedPositions as position (position.instrument.symbol)}
-							{@const inst = position.instrument}
-							{@const daySign = signOf(dayChangeBps(inst))}
-							{@const plSign = signOf(position.unrealizedPlEurMinor)}
+							{const inst = $derived(position.instrument)}
+							{const daySign = $derived(signOf(dayChangeBps(inst)))}
+							{const plSign = $derived(signOf(position.unrealizedPlEurMinor))}
 							<!-- Row is a click-shortcut only — the nested .sym-link below is the intentional
 							     keyboard-equivalent path (WCAG 2.1.1 satisfied via that link). Don't add
 							     tabindex/role="button" here; that'd nest a duplicate interactive element. -->

@@ -23,8 +23,8 @@
 <!-- One P/L row: monochrome label + a signed EUR figure carried by rule + ▲/▼ +
      sign, with the status role on the number only. `emphasis` flags the total. -->
 {#snippet plRow(label: string, amountMinor: number, emphasis: boolean)}
-	{@const sign = signOf(amountMinor)}
-	<div class="row" class:row-total={emphasis}>
+	{const sign = $derived(signOf(amountMinor))}
+	<div class={['row', { 'row-total': emphasis }]}>
 		<span class="row-label">{label}</span>
 		<span class="row-value gok-tabular-nums" data-sign={sign}>
 			<span class="row-icon" aria-hidden="true"
