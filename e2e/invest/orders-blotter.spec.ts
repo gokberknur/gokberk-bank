@@ -11,7 +11,7 @@ test('orders blotter renders seeded orders with mark+text status', async ({ page
 	await expect(page.getByRole('heading', { level: 1, name: 'My orders' })).toBeVisible();
 
 	// Status is conveyed by a leading mark + the word (◔ ● ✓ ✕ ⊘), never hue alone.
-	await expect(page.getByRole('row', { name: /SAP.*✓ Filled/ })).toBeVisible();
+	await expect(page.getByRole('row', { name: /SAP Buy.*✓ Filled/ })).toBeVisible();
 	await expect(page.getByRole('row', { name: /ASML.*● Working/ })).toBeVisible();
 	await expect(page.getByRole('row', { name: /IWDA.*◔ Queued/ })).toBeVisible();
 });

@@ -61,7 +61,7 @@ test('loan apply: offer discloses reconciling cost of credit, e-sign gates, done
 
 	// Done — signed, honest funds ETA, and the 14-day withdrawal right stated.
 	await expect(page.getByRole('heading', { name: 'My loan is signed' })).toBeVisible();
-	await expect(page.getByText('Approved')).toBeVisible();
+	await expect(page.getByText('Approved', { exact: true })).toBeVisible();
 	await expect(page.getByText(/14-day right to withdraw/i)).toBeVisible();
 });
 

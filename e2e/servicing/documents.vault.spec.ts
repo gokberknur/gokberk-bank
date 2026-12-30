@@ -3,8 +3,7 @@ import { test, expect, gotoApp } from '../support/fixtures';
 /**
  * Documents vault (D01) — the canonical store. Locks: the list renders, the type filter
  * and search narrow it (filtered-empty has distinct copy), and a document opens in the
- * viewer drawer AND re-opens after closing (the controlled-selection reopen contract,
- * dogfooding #12).
+ * viewer drawer AND re-opens after closing (the reopen contract, dogfooding #12).
  *
  * Also records SVC-Q-02 as a fixme: a freshly e-signed document does not persist its
  * signed status to the vault across a reload, even though the signing SESSION does — so
@@ -29,8 +28,8 @@ test('a document opens in the viewer and re-opens after close (reopen contract)'
 	await gotoApp(page, '/documents');
 
 	const firstRow = page.getByRole('row').filter({ hasText: 'Account statement — June 2026' });
-	// The row opener is the "Select row" cell (gok-table selection drives the viewer).
-	await firstRow.getByRole('gridcell', { name: 'Select row' }).click();
+	// A click on the row opens the viewer (gok-table's row-activate event).
+	await firstRow.click();
 
 	const viewer = page.getByRole('dialog', { name: 'Document' });
 	await expect(viewer).toBeVisible();
@@ -40,7 +39,7 @@ test('a document opens in the viewer and re-opens after close (reopen contract)'
 	// The dialog's buttons are slotted into shadow, so select Close at page level.
 	await page.getByRole('button', { name: 'Close' }).last().click();
 	await expect(viewer).toBeHidden();
-	await firstRow.getByRole('gridcell', { name: 'Select row' }).click();
+	await firstRow.click();
 	await expect(page.getByRole('dialog', { name: 'Document' })).toBeVisible();
 });
 

@@ -9,11 +9,11 @@ import { toMinorUnits } from '../support/money';
  * Green guards: the page renders its signature blocks, and the four quick actions
  * each navigate to a live payments surface.
  *
- * Two regressions are recorded as fixme (they currently fail — see qa-findings):
- *  - PLT-Q-01: the "See budgets"/"See all activity" CTAs are disabled "Soon" even
- *    though /budgets and /activity are live and in the sidenav.
- *  - PLT-Q-03: the "Net worth" headline excludes the investment portfolio, so it
- *    does not equal cash + savings + investments as the spec requires.
+ * Two fixed regressions are guarded (see qa-findings):
+ *  - PLT-Q-01: the "See all" links of the Spending and Activity blocks lead to
+ *    /budgets and /activity; they were disabled "Soon" stubs.
+ *  - PLT-Q-03: the "Net worth" headline includes the investment portfolio; it used
+ *    to leave it out.
  */
 
 test('home renders the launchpad blocks', async ({ page }) => {
@@ -48,15 +48,20 @@ test(
 	'PLT-Q-01: spend + activity blocks deep-link to their live surfaces (not disabled "Soon")',
 	async ({ page }) => {
 		await gotoApp(page, '/home');
-		// Both /budgets and /activity are live (in the sidenav) — these CTAs must be
-		// enabled, navigating buttons, not disabled "Soon" stubs.
-		const seeBudgets = page.getByRole('button', { name: 'See budgets' });
+		// Both /budgets and /activity are live (in the sidenav) — these must be
+		// navigating links, not disabled "Soon" stubs. Each block's link is named
+		// "See all →", so find it inside its own block.
+		const seeBudgets = page
+			.getByRole('region', { name: 'Spending' })
+			.getByRole('link', { name: /See all/ });
 		await expect(seeBudgets).toBeEnabled();
 		await seeBudgets.click();
 		await expect(page).toHaveURL(/\/budgets$/);
 
 		await gotoApp(page, '/home');
-		const seeActivity = page.getByRole('button', { name: 'See all activity' });
+		const seeActivity = page
+			.getByRole('complementary', { name: 'Activity' })
+			.getByRole('link', { name: /See all/ });
 		await expect(seeActivity).toBeEnabled();
 		await seeActivity.click();
 		await expect(page).toHaveURL(/\/activity$/);
@@ -68,7 +73,7 @@ test(
 	async ({ page }) => {
 		await gotoApp(page, '/invest');
 		const portfolio = toMinorUnits(
-			(await page.getByRole('heading', { level: 1 }).first().textContent()) ?? ''
+			(await page.getByRole('heading', { level: 2, name: /€/ }).textContent()) ?? ''
 		);
 		expect(portfolio).not.toBeNull();
 
@@ -77,8 +82,8 @@ test(
 			(await page.locator('.figure').first().textContent()) ?? ''
 		);
 		expect(netWorth).not.toBeNull();
-		// The home "Net worth" must be at least the portfolio value — currently it
-		// excludes investments entirely, so it is far smaller.
+		// The home "Net worth" must be at least the portfolio value; it was far
+		// smaller when it left investments out.
 		expect(netWorth as number).toBeGreaterThanOrEqual(portfolio as number);
 	}
 );

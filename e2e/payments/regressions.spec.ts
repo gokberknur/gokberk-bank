@@ -29,9 +29,8 @@ test('PAY-Q-03: cancelling a scheduled payment actually cancels it', async ({ pa
 	await gotoApp(page, '/payments/scheduled');
 	await expect(page.getByText('4 payments active')).toBeVisible();
 	const firstRow = page.getByRole('row').filter({ hasText: 'Hausverwaltung Berlin' }).first();
-	// Open the row drawer via its select control (the host checkbox, not the vh label —
-	// dogfooding #12). This opens the "Scheduled payment" drawer.
-	await firstRow.locator('gok-checkbox').click();
+	// A click on the row opens the "Scheduled payment" drawer.
+	await firstRow.click();
 	// Drawer footer trigger opens the forced-decision confirm.
 	await page.getByRole('button', { name: 'Cancel payment' }).first().click();
 	// The confirm's commit is the danger button nested inside the drawer's top layer.
@@ -47,8 +46,8 @@ test('PAY-Q-04: cancelling a direct-debit mandate actually cancels it', async ({
 	await gotoApp(page, '/payments/direct-debits');
 	await expect(page.getByText('5 companies can debit me')).toBeVisible();
 	const row = page.getByRole('row').filter({ hasText: 'Folksam' }).first();
-	// Open the mandate drawer via its select control (the host checkbox).
-	await row.locator('gok-checkbox').click();
+	// A click on the row opens the mandate drawer.
+	await row.click();
 	// Drawer footer trigger opens the forced-decision confirm (nested in the drawer).
 	await page.getByRole('button', { name: 'Cancel mandate' }).first().click();
 	// The confirm's commit — scoped by text since the dispute confirm shares the class.
