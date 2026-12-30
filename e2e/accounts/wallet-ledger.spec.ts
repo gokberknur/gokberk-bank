@@ -74,7 +74,7 @@ test('a brand-new wallet shows the zero-data empty state (distinct from filtered
 // ACC-Q-01 — activating a transaction row must open the detail dialog (A05), and the same row
 // must reopen after the dialog closes. A click anywhere on a gok-table row fires its
 // row-activate event, which opens the dialog (RecordList).
-test('ACC-Q-01: activating a transaction row opens (and reopens) the detail drawer', async ({
+test('ACC-Q-01: activating a transaction row opens (and reopens) the detail dialog', async ({
 	page
 }) => {
 	await gotoApp(page, '/accounts/eur-main');
