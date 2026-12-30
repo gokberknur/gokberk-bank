@@ -39,7 +39,7 @@
 {/if}
 
 <!-- The one shared, labelled placeholder every "View source" stub lands on. Low-stakes and
-     reversible, so it stays dismissible — no forced decision, no danger tone. -->
+     reversible, so it stays dismissible — no forced decision, no negative tone. -->
 <gok-dialog
 	size="s"
 	heading="No live news feed"
@@ -86,17 +86,13 @@
 
 	.news-headline {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.news-meta {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -107,9 +103,7 @@
 		padding: 0;
 		border: none;
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-link);
 		cursor: pointer;
 	}
@@ -128,18 +122,14 @@
 	.empty {
 		margin: 0;
 		padding-block: var(--gok-space-400);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* --- Placeholder dialog --- */
 	.placeholder-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 

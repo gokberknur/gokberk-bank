@@ -94,6 +94,8 @@
 		<gok-toast
 			status={t.status}
 			duration={t.duration}
+			open
+			dismissible
 			{@attach on('gok-dismiss', () => toasts.dismiss(t.id))}
 		>
 			{t.message}
@@ -117,18 +119,16 @@
 		position: fixed;
 		inset-block-start: var(--gok-space-200);
 		inset-inline-start: var(--gok-space-200);
-		z-index: var(--gok-z-skip-link);
+		z-index: 800;
 		padding-block: var(--gok-space-200);
 		padding-inline: var(--gok-space-400);
 		background: var(--gok-color-primary);
 		color: var(--gok-color-text-on-primary);
 		border-radius: var(--gok-radius-s);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		text-decoration: none;
 		transform: translateY(calc(-100% - var(--gok-space-400)));
-		transition: transform var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: transform var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.skip:focus-visible {

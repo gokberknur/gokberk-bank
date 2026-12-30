@@ -116,8 +116,8 @@
 		color: var(--gok-color-text-muted);
 		border-radius: var(--gok-radius-s);
 		transition:
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	/* The "More" tab is a <button>; reset it so it matches the <a> tabs exactly. */
@@ -169,9 +169,7 @@
 	}
 
 	.label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
 	}
 
 	/* The centre "Pay" tab — the one earned emphasis: a raised, accented disc. */
@@ -237,12 +235,10 @@
 		text-decoration: none;
 		color: var(--gok-color-text);
 		border-radius: var(--gok-radius-s);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		transition:
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.sheet-link:hover {

@@ -72,7 +72,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -95,9 +95,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -117,9 +115,8 @@
 	.corner {
 		text-align: start;
 		padding: var(--gok-space-300) var(--gok-space-400);
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-eyebrow-size);
-		line-height: var(--gok-type-eyebrow-line);
+		font: var(--gok-type-eyebrow);
+		font-weight: bold;
 		letter-spacing: var(--gok-type-eyebrow-tracking);
 		text-transform: uppercase;
 		color: var(--gok-color-text-muted);
@@ -150,8 +147,7 @@
 
 	.tier-name {
 		display: block;
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -159,9 +155,8 @@
 	.tier-mark {
 		display: block;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-eyebrow-size);
-		line-height: var(--gok-type-eyebrow-line);
+		font: var(--gok-type-eyebrow);
+		font-weight: bold;
 		letter-spacing: var(--gok-type-eyebrow-tracking);
 		text-transform: uppercase;
 		color: var(--gok-color-text-muted);
@@ -170,9 +165,7 @@
 	.row-head {
 		text-align: start;
 		padding: var(--gok-space-300) var(--gok-space-400);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
-		font-weight: var(--gok-font-weight-regular);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
 	}
@@ -180,8 +173,7 @@
 	.cell {
 		text-align: end;
 		padding: var(--gok-space-300) var(--gok-space-400);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-inline-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
@@ -194,9 +186,7 @@
 
 	.foot-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

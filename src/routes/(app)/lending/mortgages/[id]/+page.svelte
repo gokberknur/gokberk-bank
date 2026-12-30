@@ -1,7 +1,7 @@
 <script lang="ts">
 	// L04 Flow B · Mortgage-servicing surface — the detail view for the one mortgage I'm
 	// servicing. It opens on a calm summary (the outstanding balance is the hero figure),
-	// then windows the full forward amortization schedule in a virtualized gok-table, and
+	// then windows the full forward amortization schedule in a virtual gok-table, and
 	// offers the two commitment actions a mortgage carries that a personal loan doesn't: an
 	// overpayment (with its early-repayment-charge forced decision while I'm fixed) and a
 	// rate switch. A quiet link to my documents vault closes it.
@@ -141,6 +141,7 @@
 						<gok-progress
 							size="s"
 							format="percent"
+							show-value
 							label={`Mortgage term — ${m.monthsElapsed} of ${m.termMonths} payments made`}
 							{@attach setProps({ value: ms.paidFraction, max: 1 })}
 						></gok-progress>
@@ -173,8 +174,7 @@
 					// any in-place mutation (its dev-warning is a no-op in the published prod build).
 					rows: [...ms.schedule],
 					getRowId,
-					virtualized: true,
-					rowHeight: 50
+					mode: 'virtual'
 				})}
 			></gok-table>
 			<p class="schedule-note">
@@ -251,7 +251,7 @@
 	/* No own cap: the page canvas is the shell's, so this route sits on the same measure as
 	   every other page instead of a bespoke one. */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -265,9 +265,7 @@
 
 	.missing-body {
 		margin: var(--gok-space-200) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -290,9 +288,7 @@
 
 	.head-caption {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -324,11 +320,8 @@
 
 	.hero-balance {
 		margin: 0;
-		font-family: var(--gok-type-metric-family);
-		font-size: var(--gok-type-metric-size);
-		font-weight: var(--gok-type-metric-weight);
-		line-height: var(--gok-type-metric-line);
-		letter-spacing: var(--gok-type-metric-tracking);
+		font: var(--gok-type-headline-2);
+		letter-spacing: var(--gok-type-headline-2-tracking);
 		color: var(--gok-color-text);
 	}
 
@@ -349,17 +342,13 @@
 
 	.fact-label {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.fact-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -371,9 +360,8 @@
 
 	.progress-caption {
 		margin: 0;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -404,7 +392,8 @@
 
 	/* ── Schedule table ── */
 	.schedule {
-		/* A fixed height + virtualization (set via setProps) windows the ~264 rows. */
+		/* A fixed height + `mode: 'virtual'` (set via setProps) windows the ~264 rows; the
+		   table measures its own row height. */
 		display: block;
 		block-size: 32rem;
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
@@ -413,9 +402,7 @@
 
 	.schedule-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -461,26 +448,20 @@
 
 	.switch-row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.switch-row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
 	.switch-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -502,9 +483,7 @@
 	}
 
 	.doc-note {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

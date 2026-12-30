@@ -756,7 +756,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Header ── */
@@ -780,9 +780,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -811,15 +809,14 @@
 		block-size: 1.5rem;
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-pill);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
 		line-height: 1;
 	}
 
 	.steps-label {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 	}
@@ -858,25 +855,19 @@
 	.quiet {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.demo-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -919,18 +910,14 @@
 
 	.ledger-label {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.ledger-value {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -998,16 +985,12 @@
 	}
 
 	.doc-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.doc-hint {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -1022,9 +1005,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-link);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
@@ -1088,9 +1069,7 @@
 
 	.outcome-reason {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -1106,9 +1085,7 @@
 		gap: var(--gok-space-200);
 		margin: 0;
 		padding-inline-start: var(--gok-space-400);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -1189,23 +1166,17 @@
 	}
 
 	.product-rate {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.product-aprc {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.product-monthly {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

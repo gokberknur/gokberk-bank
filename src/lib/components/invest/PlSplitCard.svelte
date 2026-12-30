@@ -83,9 +83,7 @@
 	}
 
 	.row-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -93,9 +91,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -118,24 +114,19 @@
 	}
 
 	.row-total .row-value {
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 	}
 
 	.note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.statement-link {
 		align-self: flex-start;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;

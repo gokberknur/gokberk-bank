@@ -245,7 +245,7 @@
 	     gok-close (a real self-close, which here only follows the app setting open=false from
 	     the button below) is wired, so Escape/scrim can't silently close this dialog. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Withdraw my dispute?"
 		no-dismiss
@@ -271,7 +271,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -286,9 +286,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -334,17 +332,13 @@
 
 	.meta-key {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.meta-val {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		text-align: end;
 		color: var(--gok-color-text);
 	}
@@ -390,35 +384,27 @@
 
 	.resolution-head {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size, var(--gok-type-body-regular-size));
-		line-height: var(--gok-type-body-large-line, var(--gok-type-body-regular-line));
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.resolution-reason {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* ── What I raised ── */
 	.raised-desc {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.raised-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -442,16 +428,13 @@
 	}
 
 	.evidence-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.evidence-meta {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -491,16 +474,12 @@
 	}
 
 	.doc-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.doc-note {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -521,18 +500,14 @@
 
 	.actions-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* ── Withdraw dialog ── */
 	.withdraw-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -560,15 +535,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.status-confirm:hover {

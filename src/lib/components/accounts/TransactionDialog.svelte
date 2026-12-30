@@ -137,11 +137,8 @@
 
 	.amount {
 		margin: 0;
-		font-family: var(--gok-type-metric-family);
-		font-size: var(--gok-type-metric-size);
-		font-weight: var(--gok-type-metric-weight);
-		line-height: var(--gok-type-metric-line);
-		letter-spacing: var(--gok-type-metric-tracking);
+		font: var(--gok-type-headline-2);
+		letter-spacing: var(--gok-type-headline-2-tracking);
 		color: var(--gok-color-text);
 	}
 
@@ -150,9 +147,7 @@
 		align-items: center;
 		gap: var(--gok-space-200);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -191,25 +186,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	.footer {

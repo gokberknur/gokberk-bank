@@ -105,7 +105,7 @@ looks) — never override them. Platform/foundation work (no single domain owner
 - The **mono uppercase eyebrow** is the one intentional uppercase. Left-aligned, **sentence-case** copy.
   **Status by rule + icon + text, never colour alone.** Numerals for everything in UI. Logical CSS properties.
 - **Money & sensitive flows:** calm, plain, **no-blame** copy (errors say what happened + what to do);
-  irreversible money actions end on a **forced-decision** `gok-dialog tone="danger" no-dismiss`; low-stakes
+  irreversible money actions end on a **forced-decision** `gok-dialog tone="negative" no-dismiss`; low-stakes
   reversible actions use optimistic update + `gok-toast` with undo. Disclose every fee/rate before confirm.
 
 ## Web-component ↔ Svelte interop (the tricky part — `src/lib/wc.svelte.ts`)
@@ -151,7 +151,7 @@ sim) + step-up re-auth · EU KYC (ID + selfie) · vaults/pots, physical/virtual/
 
 ## Dependency modes
 
-- **Prod / clone / CI:** depends on `@gokberknur/design-system` from npm (`^0.4.x`, Renovate-kept). The
+- **Prod / clone / CI:** depends on `@gokberknur/design-system` from npm (`^0.31.0`, Renovate-kept). The
   deployed app may only use **published** APIs.
 - **Local dogfooding:** `npm link` the local design system (`resolve.dedupe: ['lit']` handles Lit
   duplication). Work that uses unpublished components stays on a feature branch until the matching release

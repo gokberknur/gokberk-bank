@@ -34,7 +34,7 @@
 	let confirmPin = $state('');
 	let otp = $state('');
 
-	/** Read the joined code off a gok-otp `input`/`complete`/`change` CustomEvent. */
+	/** Read the joined code off a gok-otp `input`/`gok-complete`/`change` CustomEvent. */
 	const otpValue = (e: Event) => (e as CustomEvent<{ value: string }>).detail.value;
 
 	// The reveal countdown — starts at 0 (no countdown in the other phases); `showPin`
@@ -191,7 +191,7 @@
 				class="bar"
 				format="percent"
 				label="Time until my PIN re-hides"
-				{@attach setProps({ value: remaining, max: seconds, showValue: false })}
+				{@attach setProps({ value: remaining, max: seconds })}
 			></gok-progress>
 
 			<p class="countdown nums" aria-hidden="true">Hides in {remaining}s</p>
@@ -287,9 +287,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -323,9 +321,10 @@
 		justify-content: center;
 		min-inline-size: 2.5rem;
 		padding-block: var(--gok-space-200);
+		font: var(--gok-type-headline-4);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-metric-small-size);
-		line-height: var(--gok-type-metric-small-line);
+		font-weight: var(--gok-font-weight-regular);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 		border-block-end: var(--gok-border-width-strong) solid var(--gok-color-border);
 	}
@@ -336,19 +335,16 @@
 
 	.countdown {
 		margin: 0;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* Reserved message line — sized to one line so a rejection never shifts layout. */
 	.msg {
 		margin: 0;
-		min-block-size: var(--gok-type-body-small-line);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 

@@ -400,7 +400,7 @@
 		     Overview sections. Manual activation: arrow keys move focus, Enter/Space/click selects,
 		     so arrowing the rail doesn't spam history. -->
 		<gok-tabs
-			label="Instrument sections"
+			accessible-label="Instrument sections"
 			activation="manual"
 			{@attach setProps({ value: activeTab })}
 			{@attach on('change', selectTab)}
@@ -644,7 +644,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* Each tab panel's content column, carrying the inter-section rhythm that `.page`'s gap used
@@ -658,7 +658,7 @@
 	.tab-body {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 
 	/* --- Not found --- */
@@ -674,9 +674,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -723,9 +721,7 @@
 		align-items: baseline;
 		gap: var(--gok-space-200);
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.price-window {
@@ -749,9 +745,7 @@
 	.caption {
 		margin: 0;
 		flex: 1 1 14rem;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -781,17 +775,14 @@
 
 	/* --- Sticky Buy / Sell bar context spans --- */
 	.cta-symbol {
+		font: var(--gok-type-body-regular);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.cta-price {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -855,9 +846,7 @@
 
 	.market-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -880,17 +869,13 @@
 	}
 
 	.stat-term {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.stat-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -898,9 +883,7 @@
 	.about-body {
 		margin: 0;
 		max-inline-size: 60ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -951,17 +934,14 @@
 	}
 
 	.related-symbol {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 
 	.related-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -977,9 +957,7 @@
 	}
 
 	.related-price {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -1000,9 +978,8 @@
 	}
 
 	.jump-link {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		color: var(--gok-color-text-muted);
 		text-decoration: none;
 	}

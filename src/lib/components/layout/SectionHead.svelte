@@ -99,14 +99,12 @@
 		color: var(--gok-color-text);
 	}
 
-	/* A section whose subject is a number reads it on the metric role, not a headline role —
-	   the figure is the hero, and metric is the type role built for it. */
+	/* A section whose subject is a number reads it on headline-4 with tabular figures, a step
+	   above the label-first heading — the figure is the hero. */
 	.sh-figure {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
-		letter-spacing: var(--gok-type-metric-small-tracking);
+		font: var(--gok-type-headline-4);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
+		letter-spacing: var(--gok-type-headline-4-tracking);
 	}
 
 	.sr-only {
@@ -124,9 +122,7 @@
 	.sh-caption {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

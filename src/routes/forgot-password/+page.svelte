@@ -100,7 +100,7 @@
 
 					<gok-button
 						variant="primary"
-						{@attach setProps({ pending: submitting })}
+						{@attach setProps({ loading: submitting })}
 						{@attach on('click', sendCode)}
 					>
 						Send code
@@ -144,7 +144,7 @@
 
 					<gok-button
 						variant="primary"
-						{@attach setProps({ disabled: !canReset, pending: submitting })}
+						{@attach setProps({ disabled: !canReset, loading: submitting })}
 						{@attach on('click', resetPassword)}
 					>
 						Set new password
@@ -196,11 +196,7 @@
 	}
 
 	.wordmark {
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-6-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-6-line);
-		letter-spacing: var(--gok-type-headline-6-tracking);
+		font: var(--gok-type-headline-6);
 		color: var(--gok-color-text);
 		text-decoration: none;
 	}

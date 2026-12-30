@@ -75,7 +75,6 @@
 		<gok-command-menu
 			label="Search the app"
 			placeholder="Search the app — or type a command"
-			empty-label="No matches — try a different word."
 			hotkey="$mod+K"
 			{@attach captureMenu}
 			{@attach setProps({ commands: command.commands, externalFiltering: true })}
@@ -148,11 +147,7 @@
 		inline-size: var(--gok-app-shell-rail-width, 17rem);
 		padding-inline: var(--gok-space-400);
 		border-inline-end: var(--gok-border-width-hairline) solid var(--gok-color-border);
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-6-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-6-line);
-		letter-spacing: var(--gok-type-headline-6-tracking);
+		font: var(--gok-type-headline-6);
 		color: var(--gok-color-text);
 		text-decoration: none;
 	}
@@ -200,9 +195,7 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-m);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -252,8 +245,8 @@
 		border-radius: var(--gok-radius-pill);
 		background: var(--gok-color-primary);
 		color: var(--gok-color-text-on-primary);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
 		font-weight: var(--gok-font-weight-medium);
 		line-height: 1;
 		pointer-events: none;

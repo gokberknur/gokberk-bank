@@ -368,7 +368,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -383,9 +383,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -402,7 +400,8 @@
 	}
 
 	.emoji {
-		font-size: var(--gok-type-headline-2-size);
+		font: var(--gok-type-headline-2);
+		font-weight: var(--gok-font-weight-regular);
 		line-height: 1;
 	}
 
@@ -431,10 +430,7 @@
 	}
 
 	.ring-pct {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
 		color: var(--gok-color-text);
 	}
 
@@ -463,20 +459,15 @@
 
 	.figure-value {
 		margin: 0;
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
-		letter-spacing: var(--gok-type-metric-small-tracking);
+		font: var(--gok-type-headline-4);
+		letter-spacing: var(--gok-type-headline-4-tracking);
 		color: var(--gok-color-text);
 	}
 
 	.reached-note {
 		margin: 0;
 		max-inline-size: var(--measure-panel);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -521,17 +512,13 @@
 
 	.rule-hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.rule-status {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -559,17 +546,13 @@
 
 	.drawer-lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.drawer-hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

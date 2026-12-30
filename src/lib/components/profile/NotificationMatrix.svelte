@@ -80,11 +80,8 @@
 		padding-block: var(--gok-space-300);
 		padding-inline: var(--gok-space-300);
 		border-block-end: var(--gok-border-width-hairline) solid var(--gok-color-border);
-		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-eyebrow-size);
-		line-height: var(--gok-type-eyebrow-line);
+		font: var(--gok-type-eyebrow);
 		letter-spacing: var(--gok-type-eyebrow-tracking);
-		font-weight: var(--gok-font-weight-medium);
 		text-transform: uppercase;
 		color: var(--gok-color-text-muted);
 	}
@@ -104,8 +101,7 @@
 
 	.row-label {
 		display: block;
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -114,17 +110,14 @@
 		display: block;
 		margin-block-start: var(--gok-space-100);
 		max-inline-size: var(--measure-form);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
-		font-weight: var(--gok-font-weight-regular);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row-mandatory {
 		display: block;
 		margin-block-start: var(--gok-space-100);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-primary);
 	}

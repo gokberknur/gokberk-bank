@@ -164,7 +164,7 @@
 	.fundamentals {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 
 	/* --- Key/value ledger grid (mirrors the instrument page's .stats/.stat idiom) --- */
@@ -183,17 +183,13 @@
 	}
 
 	.stat-term {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.stat-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -212,9 +208,7 @@
 	/* Reserved quiet line for an empty peer set (no fabricated rows). */
 	.note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -66,7 +66,7 @@
 
 {#if lastFactor}
 	<gok-alert status="info" open>
-		<span slot="title">This is my only way to sign in</span>
+		<span slot="heading">This is my only way to sign in</span>
 		I can't remove my last passkey while it's the only thing that signs me in. To remove it, I'll
 		add another passkey or turn on two-factor first.
 	</gok-alert>
@@ -110,9 +110,7 @@
 
 	.area-sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -128,9 +126,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

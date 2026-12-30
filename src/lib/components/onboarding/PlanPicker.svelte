@@ -137,9 +137,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--gok-space-100);
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
 		text-transform: uppercase;
 		letter-spacing: var(--gok-type-eyebrow-tracking, 0.08em);
 		color: var(--gok-color-primary);
@@ -157,16 +156,14 @@
 	}
 
 	.plan-price {
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
+		font-weight: var(--gok-font-weight-regular);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
 		color: var(--gok-color-text);
 	}
 
 	.plan-tagline {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -197,9 +194,7 @@
 	}
 
 	.perk-text {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 

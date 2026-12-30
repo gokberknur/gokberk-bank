@@ -126,16 +126,12 @@
 	}
 	.now {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 	.hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 	/* Reserved so the button never jumps as the message toggles. The blocking guard reads full-ink
@@ -143,10 +139,8 @@
 	   colour-as-status. */
 	.status-line {
 		margin: 0;
-		min-block-size: var(--gok-type-body-small-line);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 	.status-line.is-guard {

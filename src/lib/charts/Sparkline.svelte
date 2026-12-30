@@ -33,7 +33,7 @@
 
 <gok-sparkline
 	{tone}
-	{label}
+	accessible-label={label}
 	style="--gok-sparkline-height: {height}; --gok-sparkline-width: 100%;"
 	{@attach setProps({ values })}
 ></gok-sparkline>

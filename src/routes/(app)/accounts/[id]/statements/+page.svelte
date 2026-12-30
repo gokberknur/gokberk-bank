@@ -289,7 +289,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* --- Missing wallet --- */
@@ -305,9 +305,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -332,9 +330,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -347,9 +343,7 @@
 	.section-note {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -369,19 +363,15 @@
 	}
 
 	.range-message {
-		min-block-size: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.empty-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -414,10 +404,7 @@
 
 	.wordmark {
 		margin: 0;
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-5-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-5-line);
+		font: var(--gok-type-headline-5);
 		color: var(--gok-color-text);
 	}
 
@@ -433,10 +420,7 @@
 
 	.doc-period {
 		margin: 0;
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-6-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-6-line);
+		font: var(--gok-type-headline-6);
 		color: var(--gok-color-text);
 	}
 
@@ -454,24 +438,19 @@
 	}
 
 	.doc-meta-row dt {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.doc-meta-row dd {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.doc-meta-row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	/* --- Opening / closing facts --- */
@@ -495,10 +474,7 @@
 
 	.balance-fact dd {
 		margin: 0;
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
+		font: var(--gok-type-headline-4);
 		color: var(--gok-color-text);
 	}
 
@@ -507,19 +483,16 @@
 	.stmt-table {
 		inline-size: 100%;
 		border-collapse: collapse;
-		font-family: var(--gok-font-family-text);
 		/* The UI workhorse, matching gok-table and the app's three other hand-built grids.
 		   Without it the cells inherited the page's 16/24 and this archive read a size
 		   larger than every other table in the app. */
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 	}
 
 	.doc-caption {
 		margin-block-end: var(--gok-space-300);
 		text-align: start;
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -530,15 +503,13 @@
 		padding-block: var(--gok-space-300);
 		padding-inline: var(--gok-space-300);
 		text-align: start;
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		border-block-end: var(--gok-border-width-hairline) solid var(--gok-color-border);
 	}
 
 	.doc-table th,
 	.stmt-table th {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text-muted);
 		border-block-end: var(--gok-border-width-strong) solid var(--gok-color-border-strong);
@@ -606,9 +577,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

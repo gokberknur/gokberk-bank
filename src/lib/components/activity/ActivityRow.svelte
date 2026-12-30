@@ -177,9 +177,7 @@
 	}
 
 	.title {
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
-		font-weight: var(--gok-font-weight-regular);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -188,8 +186,7 @@
 	}
 
 	.body {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -198,8 +195,7 @@
 		align-items: center;
 		gap: var(--gok-space-100);
 		margin-block-start: var(--gok-space-100);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 
@@ -216,16 +212,14 @@
 	}
 
 	.amount {
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-medium);
 		color: var(--gok-color-text);
 		white-space: nowrap;
 	}
 
 	.time {
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 		white-space: nowrap;
 	}

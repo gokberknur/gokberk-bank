@@ -103,6 +103,7 @@
 			<gok-progress
 				class="progress"
 				format="fraction"
+				show-value
 				label="Claim progress"
 				{@attach setProps({ value: stage, max: 3 })}
 			></gok-progress>
@@ -172,9 +173,7 @@
 	/* ── Withdrawn ── */
 	.withdrawn {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -257,9 +256,7 @@
 	}
 
 	.step-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

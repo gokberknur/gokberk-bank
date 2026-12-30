@@ -151,7 +151,7 @@
 	const isWorking = $derived(selectedOrder?.status === 'working');
 
 	// RecordList hands back the activated row (a full-row click on desktop, a card tap on
-	// mobile) — the same "open this order" gesture the gok-table row-activate carried.
+	// mobile) — the same "open this order" gesture the gok-table gok-row-activate carried.
 	function openOrder(row: Order) {
 		selectedId = row.id;
 	}
@@ -417,7 +417,7 @@
 
 	<!-- Forced decision · cancelling an order. Nested in the drawer (see closeDrawer guard). -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Cancel my order?"
 		no-dismiss
@@ -444,7 +444,7 @@
 	/* No own cap: the page canvas is the shell's, so this route sits on the same measure as
 	   every other page instead of a bespoke one. */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Header ── */
@@ -466,9 +466,7 @@
 
 	.head-caption {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -495,9 +493,7 @@
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
 		max-inline-size: 40ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -518,9 +514,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
@@ -542,9 +536,7 @@
 	}
 
 	.status-note {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -567,9 +559,7 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -579,9 +569,7 @@
 		gap: var(--gok-space-200);
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -603,8 +591,7 @@
 	}
 
 	.sym-name {
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -617,9 +604,7 @@
 
 	.modify-lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -631,11 +616,9 @@
 
 	/* Reserved message line so a validation error never reflows the form. */
 	.form-message {
-		min-block-size: var(--gok-type-caption-line);
+		min-block-size: 1lh;
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-status-error);
 	}
 
@@ -651,9 +634,7 @@
 
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -671,15 +652,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.status-confirm:hover,

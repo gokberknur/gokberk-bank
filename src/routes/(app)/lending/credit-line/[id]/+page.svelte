@@ -137,6 +137,7 @@
 						<gok-progress
 							size="s"
 							format="percent"
+							show-value
 							label={`Credit used — ${eur(f.balanceMinor)} of ${eur(f.limitMinor)}`}
 							{@attach setProps({ value: utilisationFraction, max: 1 })}
 						></gok-progress>
@@ -187,7 +188,7 @@
 	/* No own cap: the page canvas is the shell's, so this route sits on the same measure as
 	   every other page instead of a bespoke one. */
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -201,9 +202,7 @@
 
 	.missing-body {
 		margin: var(--gok-space-200) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -226,9 +225,7 @@
 
 	.head-caption {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -260,11 +257,8 @@
 
 	.hero-balance {
 		margin: 0;
-		font-family: var(--gok-type-metric-family);
-		font-size: var(--gok-type-metric-size);
-		font-weight: var(--gok-type-metric-weight);
-		line-height: var(--gok-type-metric-line);
-		letter-spacing: var(--gok-type-metric-tracking);
+		font: var(--gok-type-headline-2);
+		letter-spacing: var(--gok-type-headline-2-tracking);
 		color: var(--gok-color-text);
 	}
 
@@ -285,17 +279,13 @@
 
 	.fact-label {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.fact-value {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -307,17 +297,13 @@
 
 	.progress-caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.guidance {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -355,9 +341,7 @@
 
 	.statement-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 

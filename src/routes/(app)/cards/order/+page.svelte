@@ -143,7 +143,7 @@
 {#if placed}
 	<!-- Success · the wizard is swapped for a calm confirmation + status tag. -->
 	<section class="page" aria-label="Card ordered">
-		<gok-empty-state tone="success">
+		<gok-empty-state status="success">
 			<span slot="media" class="success-glyph" aria-hidden="true">
 				<svg viewBox="0 0 24 24" width="28" height="28" fill="none">
 					<path
@@ -160,7 +160,7 @@
 				{placedReplacement ? 'Replacement ordered' : 'Card ordered'}
 			</p>
 
-			<gok-tag variant="readonly" size="m">{isInstant ? 'Ready to use' : 'On its way'}</gok-tag>
+			<gok-tag readonly size="m">{isInstant ? 'Ready to use' : 'On its way'}</gok-tag>
 
 			{#if isInstant}
 				<p class="success-body">
@@ -225,9 +225,9 @@
 									<span class="choice-head">
 										<span class="choice-title">{option.label}</span>
 										{#if option.feeMinor === 0}
-											<gok-badge variant="success" size="s">Free</gok-badge>
+											<gok-badge status="success" size="s">Free</gok-badge>
 										{:else}
-											<gok-badge variant="neutral" size="s">
+											<gok-badge status="neutral" size="s">
 												{formatMoney(option.feeMinor, 'EUR')}
 											</gok-badge>
 										{/if}
@@ -392,7 +392,7 @@
 	<!-- Fresh order · a forced-decision danger confirm (committing to issue the card). -->
 	<gok-dialog
 		size="s"
-		tone="danger"
+		tone="negative"
 		heading="Order this card"
 		no-dismiss
 		{@attach setProps({ open: orderOpen })}
@@ -423,7 +423,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.head {
@@ -446,9 +446,7 @@
 	.lead {
 		margin: 0;
 		max-inline-size: var(--measure-read);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -472,7 +470,7 @@
 		padding: var(--gok-space-300);
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-m);
-		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: border-color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.choice:hover {
@@ -498,16 +496,12 @@
 	}
 
 	.choice-title {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		color: var(--gok-color-text);
 	}
 
 	.choice-note {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -550,18 +544,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -587,17 +577,14 @@
 
 	.review-sub {
 		display: block;
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	/* --- Confirm dialog --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -631,9 +618,7 @@
 	.success-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -26,15 +26,15 @@
 
 	// Narrow string unions for the gok-badge / gok-icon attributes (the package doesn't
 	// re-export these from the root; we only need the literal values we set).
-	type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	type BadgeStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 	type IconName = 'circle-dot' | 'minus' | 'close';
 
 	// Status by rule + glyph + word: the badge edge-rule maps to a status role, a glyph
 	// reinforces it, the label carries the meaning. Never colour alone.
-	const STATUS_META: Record<PlanStatus, { label: string; variant: BadgeVariant; icon: IconName }> = {
-		active: { label: 'Active', variant: 'info', icon: 'circle-dot' },
-		paused: { label: 'Paused', variant: 'neutral', icon: 'minus' },
-		ended: { label: 'Ended', variant: 'neutral', icon: 'close' }
+	const STATUS_META: Record<PlanStatus, { label: string; status: BadgeStatus; icon: IconName }> = {
+		active: { label: 'Active', status: 'info', icon: 'circle-dot' },
+		paused: { label: 'Paused', status: 'neutral', icon: 'minus' },
+		ended: { label: 'Ended', status: 'neutral', icon: 'close' }
 	};
 
 	// weekly → "Weekly", monthly → "Monthly" (a plan never runs 'once').
@@ -157,7 +157,7 @@
 
 		<!-- Status + schedule summary -->
 		<section class="summary">
-			<gok-badge variant={STATUS_META[effStatus].variant} size="s">
+			<gok-badge status={STATUS_META[effStatus].status} size="s">
 				<span class="badge-inner">
 					<gok-icon name={STATUS_META[effStatus].icon} size="s" aria-hidden="true"></gok-icon>
 					{STATUS_META[effStatus].label}
@@ -297,10 +297,10 @@
 			</div>
 		</gok-drawer>
 
-		<!-- Stop confirm · final, so a forced decision: danger tone, no scrim dismiss.
+		<!-- Stop confirm · final, so a forced decision: negative tone, no scrim dismiss.
 		     Page-level (not nested in the drawer), so no teardown guard is needed. -->
 		<gok-dialog
-			tone="danger"
+			tone="negative"
 			size="s"
 			heading="Stop this plan?"
 			no-dismiss
@@ -321,7 +321,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* --- Status + schedule summary --- */
@@ -359,18 +359,14 @@
 
 	.meta-row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.meta-row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -394,9 +390,7 @@
 
 	.history-total {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -408,9 +402,7 @@
 	.history-empty {
 		margin: 0;
 		padding-block: var(--gok-space-400);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -443,17 +435,13 @@
 
 	.control-title {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -475,9 +463,7 @@
 	/* --- Stop confirm --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -504,13 +490,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-confirm:hover {
@@ -535,9 +519,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

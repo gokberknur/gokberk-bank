@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The forced-decision confirm for "Sign out everywhere" — a gok-dialog
-	// tone="danger" no-dismiss: no scrim/Escape dismissal, a plainly-named
+	// tone="negative" no-dismiss: no scrim/Escape dismissal, a plainly-named
 	// consequence, and two deliberate choices. It is the final commit, opened
 	// *behind* the step-up gate (the host opens StepUp first; on verify it opens
 	// this). The confirm is outline/text in the status colour, never a solid red
@@ -19,7 +19,7 @@
 </script>
 
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Sign out everywhere?"
 	no-dismiss
@@ -44,9 +44,7 @@
 <style>
 	.body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -68,13 +66,11 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
-		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: background var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.danger-confirm:hover {

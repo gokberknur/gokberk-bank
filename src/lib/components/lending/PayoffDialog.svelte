@@ -207,7 +207,7 @@
 
 	<!-- Gate 2 · the forced decision. Always runs before the loan settles. -->
 	<gok-dialog
-		tone="danger"
+		tone="negative"
 		size="s"
 		heading="Confirm pay off"
 		no-dismiss
@@ -247,9 +247,7 @@
 
 	.lead {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -263,9 +261,7 @@
 
 	.chart-summary {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -288,18 +284,14 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -328,9 +320,7 @@
 	/* --- Confirm dialog body --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -349,15 +339,13 @@
 		border: var(--gok-border-width-strong) solid var(--gok-color-status-error);
 		border-radius: var(--gok-radius-s);
 		background: transparent;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-status-error);
 		cursor: pointer;
 		transition:
-			background var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			background var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	.status-confirm:hover {
@@ -389,9 +377,7 @@
 	.done-note {
 		margin: 0;
 		max-inline-size: 40ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

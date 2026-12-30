@@ -2,7 +2,7 @@
 	// A clickable ledger over the wallet's transactions, via RecordList: a real
 	// <gok-table> on desktop (>=40rem) and a stacked record-card list on mobile.
 	// A full-row click or Enter opens the detail drawer through gok-table's
-	// row-activate event → onselect (rows stay keyboard-accessible); there is no
+	// gok-row-activate event → onselect (rows stay keyboard-accessible); there is no
 	// selection checkbox column — the table runs selection-mode="none". The
 	// running-balance column reads true only in the seed's canonical date-desc
 	// order, so it blanks to an em dash for pending rows and whenever the table is
@@ -156,9 +156,7 @@
 	.caption-count {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -174,9 +172,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

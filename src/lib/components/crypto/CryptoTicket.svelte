@@ -170,7 +170,7 @@
 
 			<h2 class="done-title gok-headline-4" tabindex="-1" {@attach focusHeading}>Order placed</h2>
 
-			<gok-tag size="m" dot variant="selected">{placed.verb}</gok-tag>
+			<gok-tag size="m" dot selected>{placed.verb}</gok-tag>
 
 			<p class="done-note">Settled instantly. It's in my balances and activity now.</p>
 
@@ -297,7 +297,7 @@
 
 		<!-- The confirm gate lives inside the drawer so focus stays within its scope. -->
 		<gok-dialog
-			tone="danger"
+			tone="negative"
 			size="s"
 			heading="Confirm {verb.toLowerCase()}"
 			no-dismiss
@@ -352,17 +352,13 @@
 
 	.hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.mirror {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
@@ -378,9 +374,7 @@
 
 	.caption {
 		margin: var(--gok-space-300) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -401,25 +395,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		overflow-wrap: anywhere;
 	}
 
@@ -444,9 +433,7 @@
 	/* --- Confirm dialog body --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -479,9 +466,7 @@
 
 	.done-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

@@ -194,7 +194,7 @@
 
 <!-- Delete list — a light confirm. -->
 <gok-dialog
-	tone="danger"
+	tone="negative"
 	size="s"
 	heading="Delete this list?"
 	{@attach setProps({ open: deleteOpen })}
@@ -215,7 +215,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* ── Header ── */
@@ -238,9 +238,7 @@
 	.head-caption {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -262,8 +260,7 @@
 		border: var(--gok-border-width-hairline) solid var(--gok-color-border);
 		border-radius: var(--gok-radius-pill);
 		background: var(--gok-color-surface);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
+		font: var(--gok-type-body-small);
 		line-height: 1;
 		color: var(--gok-color-text-muted);
 		cursor: pointer;
@@ -288,9 +285,8 @@
 	}
 
 	.tab-new {
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		border-style: dashed;
@@ -328,9 +324,8 @@
 
 	.list-count {
 		margin: 0;
+		font: var(--gok-type-caption);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		color: var(--gok-color-text-muted);
@@ -353,9 +348,7 @@
 
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -376,9 +369,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

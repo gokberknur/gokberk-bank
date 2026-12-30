@@ -13,14 +13,14 @@
 
 	let { open, symbol, onclose }: { open: boolean; symbol?: string; onclose: () => void } = $props();
 
-	type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	type BadgeStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 	type IconName = 'circle-dot' | 'minus' | 'check';
 	// Status by rule + glyph + word (mirrors ScheduledManage). armed = watching (info/circle-dot),
 	// muted = held (neutral/minus), fired = it did its job (success/check).
-	const STATUS_META: Record<PriceAlert['status'], { label: string; variant: BadgeVariant; icon: IconName }> = {
-		armed: { label: 'Armed', variant: 'info', icon: 'circle-dot' },
-		muted: { label: 'Muted', variant: 'neutral', icon: 'minus' },
-		fired: { label: 'Fired', variant: 'success', icon: 'check' }
+	const STATUS_META: Record<PriceAlert['status'], { label: string; status: BadgeStatus; icon: IconName }> = {
+		armed: { label: 'Armed', status: 'info', icon: 'circle-dot' },
+		muted: { label: 'Muted', status: 'neutral', icon: 'minus' },
+		fired: { label: 'Fired', status: 'success', icon: 'check' }
 	};
 	const CONDITION_LABEL = { above: 'Above', below: 'Below' } as const;
 	const MODE_LABEL = { once: 'Once', repeating: 'Repeating' } as const;
@@ -72,7 +72,7 @@
 								<span class="sym">{a.symbol}</span>
 								<span class="rule gok-tabular-nums">{ruleLine(a)}</span>
 							</div>
-							<gok-badge variant={STATUS_META[a.status].variant} size="s">
+							<gok-badge status={STATUS_META[a.status].status} size="s">
 								<span class="badge-inner">
 									<gok-icon name={STATUS_META[a.status].icon} size="s" aria-hidden="true"></gok-icon>
 									{STATUS_META[a.status].label}
@@ -113,7 +113,7 @@
 	.wrap {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 	.manage {
 		display: flex;
@@ -133,9 +133,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 	.list {
@@ -165,16 +163,12 @@
 		min-inline-size: 0;
 	}
 	.sym {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		font-weight: var(--gok-font-weight-semibold);
 		color: var(--gok-color-text);
 	}
 	.rule {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 	.badge-inner {
@@ -194,9 +188,7 @@
 	}
 	.disclosure {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-footnote-size);
-		line-height: var(--gok-type-footnote-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 </style>

@@ -155,17 +155,13 @@
 	}
 
 	.field-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text);
 	}
 
 	.caption {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -177,19 +173,15 @@
 
 	.projected {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-metric-size);
-		line-height: var(--gok-type-metric-line);
-		letter-spacing: var(--gok-type-metric-tracking);
-		font-weight: var(--gok-type-metric-weight);
+		font: var(--gok-type-headline-2);
+		font-variant-numeric: var(--gok-font-numeric-tabular);
+		letter-spacing: var(--gok-type-headline-2-tracking);
 		color: var(--gok-color-text);
 	}
 
 	.projected-label {
 		margin: var(--gok-space-100) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -215,26 +207,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.caveat {
 		margin: var(--gok-space-400) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-caption-size);
-		line-height: var(--gok-type-caption-line);
+		font: var(--gok-type-caption);
 		color: var(--gok-color-text-muted);
 	}
 

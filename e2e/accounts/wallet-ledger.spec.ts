@@ -73,7 +73,7 @@ test('a brand-new wallet shows the zero-data empty state (distinct from filtered
 
 // ACC-Q-01 — activating a transaction row must open the detail dialog (A05), and the same row
 // must reopen after the dialog closes. A click anywhere on a gok-table row fires its
-// row-activate event, which opens the dialog (RecordList).
+// gok-row-activate event, which opens the dialog (RecordList).
 test('ACC-Q-01: activating a transaction row opens (and reopens) the detail dialog', async ({
 	page
 }) => {
@@ -141,4 +141,43 @@ test('ACC-Q-02: the settled running balance reconciles row-to-row in the default
 		const older = settled[i];
 		expect(newer.balanceMinor! - older.balanceMinor!).toBe(newer.amountMinor!);
 	}
+});
+
+// The running balance only reads true newest-first, so any other sort blanks the column and
+// clearing the sort brings it back (TransactionGrid reads the sort RecordList forwards).
+test('sorting off newest-first blanks the Balance column; clearing the sort restores it', async ({
+	page
+}) => {
+	await gotoApp(page, '/accounts/eur-main');
+
+	const settled = page.getByRole('row', { name: / Settled / });
+	const balances = async () => {
+		const texts = await settled.evaluateAll((rows) =>
+			rows.map((r) => r.querySelector('[role="gridcell"]:last-child')?.textContent?.trim() ?? '')
+		);
+		if (texts.length === 0) return 'no rows';
+		if (texts.every((t) => t === '—')) return 'blank';
+		return texts.every((t) => t.includes('€')) ? 'shown' : 'mixed';
+	};
+	const header = (name: string) => page.getByRole('columnheader', { name });
+	const sortBy = (name: string) => header(name).getByRole('button').click();
+
+	await expect.poll(balances).toBe('shown');
+
+	await sortBy('Amount');
+	await expect(header('Amount')).toHaveAttribute('aria-sort', 'ascending');
+	await expect.poll(balances).toBe('blank');
+	await sortBy('Amount');
+	await expect(header('Amount')).toHaveAttribute('aria-sort', 'descending');
+	await expect.poll(balances).toBe('blank');
+	await sortBy('Amount');
+	await expect(header('Amount')).toHaveAttribute('aria-sort', 'none');
+	await expect.poll(balances).toBe('shown');
+
+	// Date is the one sort that can keep the column: oldest-first blanks it, newest-first does not.
+	await sortBy('Date');
+	await expect.poll(balances).toBe('blank');
+	await sortBy('Date');
+	await expect(header('Date')).toHaveAttribute('aria-sort', 'descending');
+	await expect.poll(balances).toBe('shown');
 });

@@ -68,9 +68,8 @@
 		gap: var(--gok-space-300);
 		margin: 0;
 		margin-block-end: var(--gok-space-200);
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		white-space: nowrap;
 		overflow-x: auto;
 		overflow-y: hidden;

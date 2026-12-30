@@ -21,6 +21,8 @@
 		<gok-toast
 			status={t.status}
 			duration={t.duration}
+			open
+			dismissible
 			{@attach on('gok-dismiss', () => toasts.dismiss(t.id))}>{t.message}</gok-toast
 		>
 	{/each}

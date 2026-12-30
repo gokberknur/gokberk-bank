@@ -71,20 +71,15 @@
 	.available {
 		margin: 0;
 		margin-block-start: var(--gok-space-200);
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
-		letter-spacing: var(--gok-type-metric-small-tracking);
+		font: var(--gok-type-headline-4);
+		letter-spacing: var(--gok-type-headline-4-tracking);
 		color: var(--gok-color-text);
 	}
 
 	.held {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		/* Held money is muted — lighter than the settled available figure. */
 		color: var(--gok-color-text-muted);
 	}
@@ -92,9 +87,8 @@
 	.iban {
 		margin: 0;
 		margin-block-start: var(--gok-space-200);
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 </style>

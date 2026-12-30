@@ -165,7 +165,7 @@
 	{#if chips.length > 0}
 		<div class="chips" aria-label="Active filters">
 			{#each chips as chip (chip.value)}
-				<gok-tag removable value={chip.value} {@attach on('remove', onChipRemove)}>
+				<gok-tag removable value={chip.value} {@attach on('gok-remove', onChipRemove)}>
 					{chip.label}
 				</gok-tag>
 			{/each}

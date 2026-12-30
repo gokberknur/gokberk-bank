@@ -22,7 +22,7 @@ const require = createRequire(import.meta.url);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 
-// The 226-token manifest shipped on npm (exports key "./tokens-manifest").
+// The token manifest shipped on npm (exports key "./tokens-manifest").
 const manifestPath = require.resolve('@gokberknur/design-system/tokens-manifest');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const TOKENS = new Set(manifest.tokens);

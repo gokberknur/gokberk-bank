@@ -22,6 +22,6 @@
 	.settings {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gok-space-section);
+		gap: var(--gok-space-900);
 	}
 </style>

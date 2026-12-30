@@ -136,7 +136,7 @@
 		position: relative;
 		display: block;
 		text-decoration: none;
-		transition: transform var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+		transition: transform var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	a.item:focus-visible {
@@ -185,8 +185,8 @@
 		cursor: pointer;
 		font: inherit;
 		transition:
-			border-color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard),
-			color var(--gok-motion-duration-fast) var(--gok-motion-ease-standard);
+			border-color var(--gok-motion-duration-fast) var(--gok-motion-ease),
+			color var(--gok-motion-duration-fast) var(--gok-motion-ease);
 	}
 
 	button.add:hover {
@@ -200,14 +200,12 @@
 	}
 
 	.add-plus {
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-3-size);
+		font: var(--gok-type-headline-3);
+		font-weight: var(--gok-font-weight-regular);
 		line-height: 1;
 	}
 
 	.add-label {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 	}
 </style>

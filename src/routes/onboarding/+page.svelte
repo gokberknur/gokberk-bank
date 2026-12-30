@@ -147,11 +147,7 @@
 
 	.wordmark {
 		align-self: flex-start;
-		font-family: var(--gok-font-family-display);
-		font-size: var(--gok-type-headline-6-size);
-		font-weight: var(--gok-font-weight-semibold);
-		line-height: var(--gok-type-headline-6-line);
-		letter-spacing: var(--gok-type-headline-6-tracking);
+		font: var(--gok-type-headline-6);
 		color: var(--gok-color-text);
 		text-decoration: none;
 	}
@@ -168,9 +164,7 @@
 
 	.trust {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -178,9 +172,7 @@
 	.restart {
 		margin: 0;
 		text-align: center;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -253,39 +245,31 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.iban {
+		font: var(--gok-type-body-large);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
 		letter-spacing: 0.04em;
 	}
 
 	.mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 	}
 
 	.topup-line {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -305,8 +289,8 @@
 		}
 
 		.iban {
-			font-size: var(--gok-type-body-regular-size);
-			line-height: var(--gok-type-body-regular-line);
+			font: var(--gok-type-body-regular);
+			font-family: var(--gok-font-family-mono);
 		}
 	}
 </style>

@@ -265,7 +265,7 @@
 
 					<gok-table
 						accessible-label="Card transactions"
-						paginated
+						mode="paged"
 						page-size={10}
 						{@attach setProps({ columns, rows: spend, getRowId })}
 					>
@@ -297,7 +297,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.missing {
@@ -312,9 +312,7 @@
 	.missing-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -374,9 +372,7 @@
 
 	.freeze-hint {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -397,9 +393,7 @@
 
 	.replace-note {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -432,9 +426,8 @@
 
 	.field-value {
 		margin: 0;
+		font: var(--gok-type-body-regular);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
 		letter-spacing: 0.04em;
 		color: var(--gok-color-text);
 	}
@@ -474,7 +467,7 @@
 
 		.spend-chart {
 			position: sticky;
-			top: var(--gok-space-section);
+			top: var(--gok-space-900);
 		}
 	}
 
@@ -485,11 +478,8 @@
 
 	.spend-figure {
 		margin: 0;
-		font-family: var(--gok-type-metric-small-family);
-		font-size: var(--gok-type-metric-small-size);
-		font-weight: var(--gok-type-metric-small-weight);
-		line-height: var(--gok-type-metric-small-line);
-		letter-spacing: var(--gok-type-metric-small-tracking);
+		font: var(--gok-type-headline-4);
+		letter-spacing: var(--gok-type-headline-4-tracking);
 		color: var(--gok-color-text);
 	}
 
@@ -517,9 +507,7 @@
 	.empty-body {
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 

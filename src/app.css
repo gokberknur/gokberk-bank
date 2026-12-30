@@ -99,9 +99,13 @@ video {
 body {
 	margin: 0;
 	min-block-size: 100dvh;
-	font-family: var(--gok-type-body-regular-family);
-	font-size: var(--gok-type-body-regular-size);
-	line-height: var(--gok-type-body-regular-line);
+	font: var(--gok-type-body-regular);
+}
+
+/* A rule that sets `font` to a type role resets font-variant-numeric, and a scoped component
+   rule outranks this one-class utility. !important keeps an element marked tabular tabular. */
+.gok-tabular-nums {
+	font-variant-numeric: var(--gok-font-numeric-tabular) !important;
 }
 
 /* Respect the brand's quiet-motion principle for anyone who asks for less. */
@@ -128,11 +132,11 @@ body {
 }
 
 ::view-transition-old(root) {
-	animation: vt-page-out var(--gok-motion-duration-moderate) var(--gok-motion-ease-dynamic) both;
+	animation: vt-page-out var(--gok-motion-duration-moderate) var(--gok-motion-ease) both;
 }
 
 ::view-transition-new(root) {
-	animation: vt-page-in var(--gok-motion-duration-moderate) var(--gok-motion-ease-precise) both;
+	animation: vt-page-in var(--gok-motion-duration-moderate) var(--gok-motion-ease) both;
 }
 
 @keyframes vt-page-out {

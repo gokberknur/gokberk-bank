@@ -193,9 +193,7 @@
 
 	.verify-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -232,9 +230,8 @@
 	}
 
 	.field-text {
+		font: var(--gok-type-body-large);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
 		letter-spacing: 0.04em;
 		color: var(--gok-color-text);
 	}
@@ -243,9 +240,8 @@
 		margin: 0;
 		padding-block-start: var(--gok-space-200);
 		border-block-start: var(--gok-border-width-hairline) solid var(--gok-color-border);
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -259,9 +255,8 @@
 
 	.masked {
 		margin: 0;
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 		letter-spacing: 0.08em;
 	}

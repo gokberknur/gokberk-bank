@@ -3,7 +3,7 @@
 	// real <gok-table> on desktop (custom cells via renderCell — a stacked plan/target cell
 	// and a status badge) and stacked record-cards on mobile (each column's string `format`),
 	// so nothing clips at 390px. A full-row click/tap opens the plan detail via onselect →
-	// goto. Status reads as rule + glyph + word (badge variant + a leading gok-icon + the
+	// goto. Status reads as rule + glyph + word (badge status + a leading gok-icon + the
 	// label), never colour alone. rows is spread fresh each revision so a pause/resume/stop
 	// re-renders the row (dogfooding #36). The header carries the commitment summary; when
 	// there are no plans the caption falls away and the empty state carries the invitation.
@@ -17,7 +17,7 @@
 
 	// Narrow string unions for the gok-badge / gok-icon attributes (the package doesn't
 	// re-export these from the root; we only need the literal values we set).
-	type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	type BadgeStatus = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 	type IconName = 'circle-dot' | 'minus' | 'close';
 
 	type Column = {
@@ -38,10 +38,10 @@
 
 	// Status by rule + glyph + word: the badge edge-rule maps to a status role, a glyph
 	// reinforces it, the label carries the meaning. Never colour alone.
-	const STATUS_META: Record<PlanStatus, { label: string; variant: BadgeVariant; icon: IconName }> = {
-		active: { label: 'Active', variant: 'info', icon: 'circle-dot' },
-		paused: { label: 'Paused', variant: 'neutral', icon: 'minus' },
-		ended: { label: 'Ended', variant: 'neutral', icon: 'close' }
+	const STATUS_META: Record<PlanStatus, { label: string; status: BadgeStatus; icon: IconName }> = {
+		active: { label: 'Active', status: 'info', icon: 'circle-dot' },
+		paused: { label: 'Paused', status: 'neutral', icon: 'minus' },
+		ended: { label: 'Ended', status: 'neutral', icon: 'close' }
 	};
 
 	/** What the plan buys: a basket shows its leg count; a single target shows its name. */
@@ -107,15 +107,16 @@
 			const sub = document.createElement('span');
 			sub.textContent = row.roundUpFunded ? `${targetLabel(row)} · round-ups on` : targetLabel(row);
 			sub.style.color = 'var(--gok-color-text-muted)';
-			sub.style.fontSize = 'var(--gok-type-body-small-size)';
-			sub.style.lineHeight = 'var(--gok-type-body-small-line)';
+			sub.style.font = 'var(--gok-type-body-small)';
+			// The table's primary column is medium; `font` resets it.
+			sub.style.fontWeight = 'var(--gok-font-weight-medium)';
 			wrap.append(name, sub);
 			return wrap;
 		}
 		if (column.key === 'status') {
 			const meta = STATUS_META[plans.statusOf(row)];
 			const badge = document.createElement('gok-badge');
-			badge.setAttribute('variant', meta.variant);
+			badge.setAttribute('status', meta.status);
 			badge.setAttribute('size', 's');
 			const icon = document.createElement('gok-icon');
 			icon.setAttribute('name', meta.icon);
@@ -187,7 +188,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	.empty {
@@ -203,9 +204,7 @@
 		margin: 0;
 		margin-block-start: var(--gok-space-100);
 		max-inline-size: 40ch;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 </style>

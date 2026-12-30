@@ -11,7 +11,7 @@
 	// integer minor units throughout. Web-component interop is strictly `setProps`/`on`
 	// from `wc.svelte` — never `bind:` on a gok-* element (the MoneyInput composite is a
 	// Svelte component, so `bind:value` is fine there). Inbound money, so the confirm is
-	// a plain gok-dialog (no danger tone); a large top-up gates behind the F12 step-up.
+	// a plain gok-dialog (no negative tone); a large top-up gates behind the F12 step-up.
 	import { goto } from '$app/navigation';
 	import { topup } from '$lib/payments/topup.svelte';
 	import type { TopUpReceipt } from '$lib/payments/topup.svelte';
@@ -347,7 +347,7 @@
 						<dd class="row-inline">
 							{feeLabel}
 							{#if topup.feeMinor() === 0}
-								<gok-badge variant="success" size="s">No fee</gok-badge>
+								<gok-badge status="success" size="s">No fee</gok-badge>
 							{/if}
 						</dd>
 					</div>
@@ -382,7 +382,7 @@
 	onCancel={onStepUpCancel}
 />
 
-<!-- Confirm: a plain gok-dialog (NOT danger) — this is money coming IN. It names the
+<!-- Confirm: a plain gok-dialog (NOT negative) — this is money coming IN. It names the
      amount, destination, and the honest speed before the commit. -->
 <gok-dialog
 	size="s"
@@ -411,7 +411,7 @@
 
 <style>
 	.page-grid {
-		row-gap: var(--gok-space-section);
+		row-gap: var(--gok-space-900);
 	}
 
 	/* --- Header --- */
@@ -434,9 +434,7 @@
 
 	.sub {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -462,11 +460,9 @@
 
 	/* Reserved reward-early line: a fixed row keeps the field from shifting. */
 	.limit-msg {
-		min-block-size: var(--gok-type-body-small-line);
+		min-block-size: 1lh;
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-status-error);
 	}
 
@@ -486,9 +482,7 @@
 	}
 
 	.method-name {
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-large-size);
-		line-height: var(--gok-type-body-large-line);
+		font: var(--gok-type-body-large);
 		color: var(--gok-color-text);
 	}
 
@@ -501,9 +495,7 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -515,9 +507,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--gok-space-200);
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -542,25 +532,20 @@
 
 	.row dt {
 		flex: none;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
 	.row dd {
 		margin: 0;
 		text-align: end;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
 	.row dd .mono {
+		font: var(--gok-type-body-small);
 		font-family: var(--gok-font-family-mono);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -589,9 +574,7 @@
 	/* --- Confirm dialog --- */
 	.confirm-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text);
 	}
 
@@ -601,9 +584,7 @@
 
 	.confirm-speed {
 		margin: var(--gok-space-200) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
@@ -643,17 +624,13 @@
 
 	.outcome-body {
 		margin: 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-regular-size);
-		line-height: var(--gok-type-body-regular-line);
+		font: var(--gok-type-body-regular);
 		color: var(--gok-color-text-muted);
 	}
 
 	.outcome-note {
 		margin: var(--gok-space-200) 0 0;
-		font-family: var(--gok-font-family-text);
-		font-size: var(--gok-type-body-small-size);
-		line-height: var(--gok-type-body-small-line);
+		font: var(--gok-type-body-small);
 		color: var(--gok-color-text-muted);
 	}
 
